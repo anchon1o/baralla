@@ -79,6 +79,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ouro); outl
 .secundario { border: 1.5px solid var(--tinta-i); background: var(--papel-2); border-radius: 10px; padding: 8px 10px; font-weight: 700; font-size: 13px; color: var(--tinta-i); }
 .erro { background: var(--vermello); color: #fff; padding: 8px 12px; border-radius: 10px; margin: 8px 0; font-size: 14px; }
 .asentos-sala { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.asentos-sala .nome-xog { font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--tinta-i); background: var(--papel-2); color: var(--tinta-i); min-width: 0; }
 .asentos-sala button { padding: 8px 10px; border-radius: 10px; border: 1.5px dashed var(--raia); background: transparent; text-align: left; font-size: 13px; color: var(--tinta-i); }
 .asentos-sala button.eu { border-style: solid; border-color: var(--tinta-i); }
 .asentos-sala small { display: block; color: var(--tinta-2); }
@@ -264,6 +265,56 @@ table.stats td:first-child { text-align: left; }
 #tapetes button[aria-pressed=true] { border-color: var(--tinta-i); box-shadow: 0 0 0 2px var(--papel); }
 .chip.nivel { border-color: var(--tinta-i); color: var(--tinta-i); background: var(--papel-2); white-space: nowrap; flex: 1 1 auto; height: 28px; padding: 0 8px; font-size: 12px; }
 .chip.nivel::before { display: none; }
+
+/* é un 10 pero */
+.dez-quen { text-align: center; color: var(--crema); font-size: 22px; margin: 2px 0 8px; font-family: 'Bricolage Grotesque', sans-serif; }
+.dez-carta { position: relative; width: min(42vw, 26vh, 180px); margin: 6px auto 10px; }
+.dez-carta img { width: 100%; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+.dez-carta b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; color: #fff; font-family: 'Bricolage Grotesque', sans-serif; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+.dez-txt { text-align: center; color: var(--crema); font-size: 15px; margin: 4px 12px 10px; line-height: 1.35; }
+.dez-sorpresa { text-align: center; color: var(--ouro); font-size: 17px; font-weight: 700; margin: 4px 14px; min-height: 22px; }
+.dez-teclado { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; max-width: 360px; margin: 6px auto; }
+.dez-teclado button { border: 0; border-radius: 12px; padding: 14px 0; font-size: 22px; font-weight: 800; background: var(--crema); color: var(--tinta); font-family: 'Bricolage Grotesque', sans-serif; }
+.dez-escribir { display: flex; gap: 6px; align-items: center; max-width: 420px; margin: 0 auto 8px; padding: 0 8px; }
+.dez-escribir span { color: var(--crema); font-size: 13px; white-space: nowrap; }
+.dez-escribir input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 9px 10px; border-radius: 10px; border: 0; }
+.dez-escribir button { border: 0; border-radius: 10px; padding: 9px 10px; font-weight: 700; }
+.dez-escribir .forte { background: var(--ouro); } .dez-escribir .sorpresa { background: var(--crema); }
+.dez-peros { list-style: none; padding: 0 12px; margin: 6px auto; max-width: 440px; }
+.dez-peros li { background: rgba(0,0,0,.25); color: var(--crema); border-radius: 10px; padding: 7px 10px; margin-bottom: 5px; font-size: 14px; }
+.dez-peros b { color: var(--ouro); }
+
+/* saca unha carta */
+.sacar-mesa { position: relative; width: min(56vw, 40vh, 260px); aspect-ratio: 2 / 3; margin: 14px auto 8px; perspective: 900px; }
+.sacar-monton { position: absolute; inset: 0; transform: translate(7px, 7px); opacity: .55; }
+.sacar-monton img { width: 100%; height: 100%; display: block; border-radius: 8px; }
+.sacar-carta { position: absolute; inset: 0; border: 0; padding: 0; background: none; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3,.9,.3,1.1); }
+.sacar-carta.volta { transform: rotateY(180deg); }
+.sacar-carta.nova { animation: voltear .5s cubic-bezier(.3,.9,.3,1.1); }
+@keyframes voltear { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+.sacar-carta .dorso, .sacar-carta .cara { position: absolute; inset: 0; backface-visibility: hidden; }
+.sacar-carta .cara { transform: rotateY(180deg); }
+.sacar-carta img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); border-radius: 8px; }
+.sacar-nome { text-align: center; color: var(--crema); font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; margin: 6px 0 10px; }
+.sacar-hist { display: flex; gap: 5px; overflow-x: auto; padding: 4px 12px 8px; max-width: 100%; }
+.sacar-hist img { width: 40px; aspect-ratio: 2 / 3; flex: 0 0 auto; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) { .sacar-carta, .sacar-carta.nova { transition: none; animation: none; } }
+
+/* pumba */
+.pumba-mesa { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px; border-radius: 14px; }
+.pumba-mazo { position: relative; } .pumba-mazo img { width: min(16vw, 10vh, 74px); display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+.pumba-mazo small { position: absolute; right: 2px; bottom: 2px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; border-radius: 6px; padding: 0 5px; }
+.pumba-topo img { width: min(26vw, 17vh, 120px); display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.5)); }
+.pumba-info { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--crema); font-size: 13px; }
+.pumba-info img { width: 34px; height: 34px; } .pumba-info b { font-size: 26px; color: var(--ouro); }
+.pumba-info em { font-style: normal; background: var(--vermello); color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 10px; }
+/* parellas */
+.parellas { display: grid; gap: 6px; max-width: 560px; margin: 0 auto; padding: 0 4px; }
+.par-carta { aspect-ratio: 2 / 3; padding: 0; border: 0; background: rgba(0,0,0,.18); border-radius: 6px; transition: transform .25s; }
+.par-carta img { width: 100%; height: 100%; display: block; border-radius: 6px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+.par-carta.aberta { transform: translateY(-4px); } .par-carta.aberta img { outline: 3px solid var(--ouro); }
+.par-carta.levada { background: rgba(0,0,0,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.par-carta:disabled { cursor: default; }
 /* arrastrar */
 button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
 .fantasma img { box-shadow: 0 10px 24px rgba(0,0,0,.45); border-radius: 6px; }
@@ -271,7 +322,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
 /* solitario */
 #mesa-c.solitario #tapete-c { display: block; overflow-y: auto; padding: 8px 6px 0; }
 #mesa-c.solitario #centro-c { display: block; }
-#mesa-c.solitario #man-c, #mesa-c.solitario #eu-c { display: none; }
+#mesa-c.solitario #man-c, #mesa-c.solitario #eu-c, #mesa-c.solitario .asento-b, #mesa-c.solitario .arriba-fila { display: none; }
 .sol { --sol-ancho: min(calc((100vw - 40px) / 7), 64px); --sol-alto: calc(var(--sol-ancho) * 1.5); max-width: 480px; margin: 0 auto; }
 .sol-arriba { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 10px; }
 .sol-funds { display: flex; gap: 5px; margin-left: auto; }
@@ -1254,6 +1305,9 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
     tutecabron: { regras: { xogadores: 4, vacas: 1, tempoTurno: 0 }, xogadores: [3, 4], obrigas: true, cantes: true, ultimas: true, equipos: 'individual', puntuar: 'maioria' },
     subastado:  { regras: { xogadores: 4, meta: 5, poxaMinima: 60, tempoTurno: 0 }, xogadores: [4], obrigas: true, cantes: true, ultimas: true, equipos: 'individual', puntuar: 'subasta', subasta: true },
     pocha:      { regras: { xogadores: 4, rondas: 'curta', tempoTurno: 0 }, xogadores: [4], obrigas: true, cantes: false, ultimas: false, equipos: 'individual', puntuar: 'pocha', apostas: true },
+    guinote:    { regras: { xogadores: 4, meta: 101, tempoTurno: 0 }, xogadores: [2, 4], roba: true, cartasMan: 6, obrigas: 'arrastre', cantes: true, ultimas: true, equipos: 'auto', puntuar: 'acumula',
+                  puntos: { 1: 11, 3: 10, 12: 4, 10: 3, 11: 2 }, forza: { 1: 10, 3: 9, 12: 8, 10: 7, 11: 6, 7: 5, 6: 4, 5: 3, 4: 2, 2: 1 } },
+    copas:      { regras: { xogadores: 4, meta: 50, tempoTurno: 0 }, xogadores: [4], cartasMan: 10, obrigas: 'asistir', cantes: false, ultimas: false, equipos: 'individual', puntuar: 'copas', senTriunfo: true },
     julepe:     { regras: { xogadores: 5, fichas: 20, voltas: 1, tempoTurno: 0 }, xogadores: [3, 4, 5, 6], cartasMan: 5, obrigas: true, cantes: false, ultimas: false, equipos: 'individual', puntuar: 'julepe', entrar: true }
   };
 
@@ -1269,6 +1323,8 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
   function xogo(nome) {
     const D = DEFINICIONS[nome];
     if (!D) throw new Error('Xogo descoñecido: ' + nome);
+    const puntos = c => D.puntuar === 'copas' ? (c.pau === 'copas' ? 1 : (c.pau === 'espadas' && c.numero === 11 ? 10 : 0)) : (D.puntos ? (D.puntos[c.numero] || 0) : (PUNTOS[c.numero] || 0));
+    const forza = c => (D.forza || FORZA)[c.numero];
 
     // equipo de cada asento nesta man
     function equipo(e, a) {
@@ -1293,6 +1349,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
         marcador: Array(n).fill(0), ronda: 0
       };
       if (D.equipos === 'parellas' || (D.equipos === 'auto' && n === 4)) e.vacas = [0, 0];
+      if (D.puntuar === 'acumula') e.marcador = Array(e.vacas.length).fill(0);
       if (D.entrar) { e.marcador = Array(n).fill(regras.fichas); e.bote = 0; }
       return novaMan(e, true);
     }
@@ -1315,7 +1372,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
         for (let r = 0; r < k; r++) for (let i = 0; i < e.n; i++) e.cartas[(e.man + i) % e.n].push(mazo.pop());
         e.mazo = [];
         const dador = (e.man + e.n - 1) % e.n;
-        if (D.subasta) { e.muestra = null; e.triunfo = null; }
+        if (D.subasta || D.senTriunfo) { e.muestra = null; e.triunfo = null; }
         else if (mazo.length) { e.muestra = mazo.pop(); e.triunfo = e.muestra.pau; }                 // pocha con cartas sobrantes
         else { e.muestra = e.cartas[dador][e.cartas[dador].length - 1]; e.triunfo = e.muestra.pau; } // última do dador
       }
@@ -1323,6 +1380,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
       e.bazasGañadas = Array(e.n).fill(0); e.puntos = Array(e.n).fill(0);
       e.cantes = []; e.podeCantar = null; e.cambiada = false;
       e.turno = e.man; e.destapadas = false; e.resultadoMan = null;
+      if (D.puntuar === 'copas') { const q = e.cartas.findIndex(m => m.some(c => c.pau === 'bastos' && c.numero === 2)); if (q >= 0) e.turno = q; }
       e.activos = Array(e.n).fill(true);
       if (D.entrar) {
         for (let a = 0; a < e.n; a++) if (e.marcador[a] > 0) { e.marcador[a]--; e.bote++; } // cada un pon unha ficha
@@ -1349,6 +1407,8 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
     function legais(e, asento) {
       const man = e.cartas[asento], idx = man.map((_, i) => i);
       if (!D.obrigas || e.baza.length === 0) return idx;
+      if (D.obrigas === 'arrastre' && (e.mazo.length || e.muestra)) return idx;
+      if (D.obrigas === 'asistir') { const sp = idx.filter(i => man[i].pau === e.baza[0].carta.pau); return sp.length ? sp : idx; }
       const saida = e.baza[0].carta.pau, w = e.baza[gañaBaza(e, e.baza)];
       const compañeiroGaña = D.equipos === 'parellas' && equipo(e, w.asento) === equipo(e, asento);
       const libre = compañeiroGaña && e.regras.montar !== 'sempre';
@@ -1370,7 +1430,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
     function cantesPosibles(e, asento) {
       if (!D.cantes || e.podeCantar !== asento || e.baza.length) return [];
       const man = e.cartas[asento], out = [];
-      if (man.filter(c => c.numero === 12).length === 4 || man.filter(c => c.numero === 11).length === 4) out.push({ tipo: 'CANTAR', pau: 'tute' });
+      if (nome !== 'guinote' && (man.filter(c => c.numero === 12).length === 4 || man.filter(c => c.numero === 11).length === 4)) out.push({ tipo: 'CANTAR', pau: 'tute' });
       for (const p of PAUS) {
         if (e.cantes.some(x => x.pau === p)) continue;
         if (man.some(c => c.pau === p && c.numero === 12) && man.some(c => c.pau === p && c.numero === 11)) out.push({ tipo: 'CANTAR', pau: p, valor: p === e.triunfo ? 40 : 20 });
@@ -1530,6 +1590,24 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
         if (max >= e.regras.meta) { e.fase = 'fin'; e.gañador = e.marcador.indexOf(max); ev.push({ t: 'fin', asento: e.gañador }); }
         return { estado: e, eventos: ev };
       }
+      if (D.puntuar === 'acumula') {
+        const pts = e.puntos.slice(0, ne);
+        pts.forEach((p, q) => { e.marcador[q] += p; });
+        e.resultadoMan = { puntos: pts, marcador: e.marcador.slice(), tute: e.resultadoMan ? e.resultadoMan.tute : undefined };
+        ev.push(Object.assign({ t: 'conta' }, e.resultadoMan));
+        const max = Math.max(...e.marcador);
+        if (max >= e.regras.meta && e.marcador.filter(x => x === max).length === 1) { e.fase = 'fin'; e.gañador = e.marcador.indexOf(max); ev.push({ t: 'fin', equipo: e.gañador }); }
+        return { estado: e, eventos: ev };
+      }
+      if (D.puntuar === 'copas') {
+        const pts = e.puntos.slice(0, e.n), lua = pts.findIndex(p => p === 20);
+        const suma = lua >= 0 ? pts.map((p, a) => a === lua ? 0 : 20) : pts;
+        suma.forEach((p, a) => { e.marcador[a] += p; });
+        e.resultadoMan = { puntos: pts, suma, lua, marcador: e.marcador.slice() };
+        ev.push(Object.assign({ t: 'conta' }, e.resultadoMan));
+        if (Math.max(...e.marcador) >= e.regras.meta) { const min = Math.min(...e.marcador); e.fase = 'fin'; e.gañador = e.marcador.indexOf(min); ev.push({ t: 'fin', asento: e.gañador }); }
+        return { estado: e, eventos: ev };
+      }
       if (D.puntuar === 'julepe') {
         const B = e.bote, porBaza = Math.floor(B / 5), cobra = Array(e.n).fill(0), julepe = [];
         for (let a = 0; a < e.n; a++) if (e.activos[a]) { cobra[a] = e.bazasGañadas[a] * porBaza; e.marcador[a] += cobra[a]; e.bote -= cobra[a]; }
@@ -1578,7 +1656,7 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
       };
     }
 
-    return { nome, crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan, legais, gañaBaza, REGRAS_DEFECTO: D.regras };
+    return { nome, crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan, legais, gañaBaza, puntos, forza, REGRAS_DEFECTO: D.regras };
   }
 
   return { xogo, puntos, forza, PUNTOS, FORZA, igual, DEFINICIONS, PAUS };
@@ -1592,7 +1670,12 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
   else root.BotBazas = factory(root.Bazas);
 })(typeof self !== 'undefined' ? self : this, function (Bazas) {
   'use strict';
-  const { puntos, forza, PAUS } = Bazas;
+  const { PAUS } = Bazas;
+  // valores segundo o xogo da vista actual (o guiñote ordena a sota por riba do cabalo e conta distinto)
+  const FZ_GUINOTE = { 1: 10, 3: 9, 12: 8, 10: 7, 11: 6, 7: 5, 6: 4, 5: 3, 4: 2, 2: 1 }, PT_GUINOTE = { 1: 11, 3: 10, 12: 4, 10: 3, 11: 2 };
+  let xogoActual = null;
+  const forza = c => xogoActual === 'guinote' ? FZ_GUINOTE[c.numero] : Bazas.forza(c);
+  const puntos = c => xogoActual === 'guinote' ? (PT_GUINOTE[c.numero] || 0) : xogoActual === 'copas' ? (c.pau === 'copas' ? 1 : c.pau === 'espadas' && c.numero === 11 ? 10 : 0) : Bazas.puntos(c);
   const supera = (c, w, tr) => c.pau === w.pau ? forza(c) > forza(w) : c.pau === tr;
 
   // estimación de puntos que fará un xogador só co pau p de triunfo (tute subastado)
@@ -1634,10 +1717,35 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
     return Math.max(0, total - meus - saidos);
   }
 
+  function decidirCopas(v, man, leg) {
+    // Copas: non levar copas nin o cabalo de espadas
+    const perigo = c => (c.pau === 'copas' ? 1 : 0) + (c.pau === 'espadas' && c.numero === 11 ? 10 : 0);
+    const baixa = l => l.slice().sort((a, b) => forza(man[a]) - forza(man[b]))[0];
+    if (!v.baza.length) {
+      const seguras = leg.filter(i => man[i].pau !== 'copas' && !(man[i].pau === 'espadas' && forza(man[i]) >= 7));
+      return { tipo: 'XOGAR', carta: baixa(seguras.length ? seguras : leg) };
+    }
+    const saida = v.baza[0].carta.pau;
+    let w = v.baza[0]; for (const b of v.baza.slice(1)) if (b.carta.pau === saida && forza(b.carta) > forza(w.carta)) w = b;
+    const doPau = leg.filter(i => man[i].pau === saida);
+    if (doPau.length) {
+      const perden = doPau.filter(i => forza(man[i]) < forza(w.carta));
+      if (perden.length) return { tipo: 'XOGAR', carta: perden.sort((a, b) => forza(man[b]) - forza(man[a]))[0] };
+      const enXogo = v.baza.reduce((t, b) => t + perigo(b.carta), 0);
+      const ultimo = v.baza.length === v.n - 1;
+      if (ultimo && enXogo === 0) return { tipo: 'XOGAR', carta: doPau.sort((a, b) => forza(man[b]) - forza(man[a]))[0] };
+      return { tipo: 'XOGAR', carta: baixa(doPau) };
+    }
+    // sen o pau: soltar o máis perigoso
+    return { tipo: 'XOGAR', carta: leg.slice().sort((a, b) => perigo(man[b]) - perigo(man[a]) || forza(man[b]) - forza(man[a]))[0] };
+  }
+
   function decidir(v) {
+    xogoActual = v.xogo;
     const acc = v.accions; if (!acc.length) return null;
     const man = v.cartas[v.asento];
     const dificil = v.nivel === 'dificil';
+    if (v.xogo === 'copas' && v.fase === 'xogo') return decidirCopas(v, man, acc.find(a => a.tipo === 'XOGAR').cartas);
     if (v.fase === 'subasta') {
       const p = acc.find(a => a.tipo === 'POXAR');
       const est = Math.max(...PAUS.map(q => estimar(man, q)));
@@ -2621,7 +2729,272 @@ button img, .cartas img, .sol img { -webkit-user-drag: none; user-select: none; 
     return { nome: 'solitario', crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan, decidir, suxestion, REGRAS_DEFECTO };
   })();
 
-  return { SeteMedia, Cinquillo, Mentiroso, Burro, Trinta, Solitario };
+  /* ================= É UN 10 PERO… ================= */
+  // Quen adiviña non ve a súa carta (do 1 ao 10). Os demais dan pistas «é un 10 pero…» e despois vota o número.
+  const Dez = (function () {
+    const REGRAS_DEFECTO = { xogadores: 4, voltas: 1, unMobil: false, tempoTurno: 0 };
+    function crearEstado(regras, asentos, semente) {
+      const e = base('dez', Object.assign({}, REGRAS_DEFECTO, regras || {}), asentos, semente, 3, 8);
+      e.asentos.forEach(a => { a.bot = false; });
+      e.marcador = Array(e.n).fill(0); e.man = -1;
+      e.mazo = [];
+      return novaMan(e, true);
+    }
+    function novaMan(e) {
+      e.man = (e.man + 1) % e.n; e.numMan++;
+      if (!e.mazo.length) e.mazo = barallar(e, PAUS.flatMap(p => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => ({ pau: p, numero: n }))));
+      e.carta = e.mazo.pop(); e.adivina = e.man; e.peros = []; e.voto = null;
+      e.fase = 'xogo'; e.turno = e.adivina; e.resultadoMan = null;
+      return e;
+    }
+    function accionsPosibles(e, a) {
+      if (e.fase !== 'xogo') return [];
+      if (e.regras.unMobil) return [{ tipo: 'PERO' }, { tipo: 'VOTAR' }];
+      return a === e.adivina ? [{ tipo: 'VOTAR' }] : [{ tipo: 'PERO' }];
+    }
+    function aplicar(eIn, ac) {
+      const e = clon(eIn), ev = [], s = ac.asento;
+      if (e.fase !== 'xogo') throw new Error('A rolda xa rematou');
+      if (ac.tipo === 'PERO') {
+        if (!e.regras.unMobil && s === e.adivina) throw new Error('Ti tes que adiviñar');
+        const tx = String(ac.texto || '').trim().slice(0, 140);
+        if (!tx) throw new Error('Escribe o teu pero');
+        e.peros.push({ asento: s, texto: tx }); ev.push({ t: 'pero', asento: s, texto: tx });
+        return { estado: e, eventos: ev };
+      }
+      if (ac.tipo === 'VOTAR') {
+        if (!e.regras.unMobil && s !== e.adivina) throw new Error('Só vota quen adiviña');
+        const v = Number(ac.numero); if (!(v >= 1 && v <= 10)) throw new Error('Número do 1 ao 10');
+        e.voto = v;
+        const dif = Math.abs(v - e.carta.numero), pts = dif === 0 ? 3 : dif === 1 ? 2 : dif === 2 ? 1 : 0;
+        e.marcador[e.adivina] += pts;
+        const axudantes = [...new Set(e.peros.map(p => p.asento))].filter(a => a !== e.adivina);
+        if (dif <= 1) axudantes.forEach(a => { e.marcador[a] += 1; });
+        e.fase = 'conta'; e.turno = null;
+        e.resultadoMan = { adivina: e.adivina, carta: e.carta, voto: v, dif, pts, axudantes: dif <= 1 ? axudantes : [], marcador: e.marcador.slice() };
+        ev.push(Object.assign({ t: 'conta' }, e.resultadoMan));
+        if (e.numMan >= e.regras.voltas * e.n) { const m = Math.max(...e.marcador); e.fase = 'fin'; e.gañador = e.marcador.indexOf(m); ev.push({ t: 'fin', asento: e.gañador }); }
+        return { estado: e, eventos: ev };
+      }
+      throw new Error('Acción descoñecida');
+    }
+    function seguinteMan(eIn) { const e = clon(eIn); if (e.fase !== 'conta') throw new Error('Aínda non rematou a rolda'); return novaMan(e); }
+    function vistaPara(e, a) {
+      const v = vistaBase(e, a);
+      const oculta = !e.regras.unMobil && a === e.adivina && e.fase === 'xogo';
+      Object.assign(v, { adivina: e.adivina, carta: oculta ? null : e.carta, peros: e.peros, voto: e.voto, ronda: e.numMan, totalRondas: e.regras.voltas * e.n,
+        cartas: Array.from({ length: e.n }, () => []), accions: a === null ? [] : accionsPosibles(e, a) });
+      return v;
+    }
+    const decidir = () => null; // xógase entre persoas
+    return { nome: 'dez', crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan, decidir, REGRAS_DEFECTO };
+  })();
+
+  /* ================= SACA UNHA CARTA ================= */
+  const Sacar = (function () {
+    const REGRAS_DEFECTO = { xogadores: 1, baralla: 40, repetir: 0 };
+    const numeros = r => r.baralla === 48 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : NUMEROS;
+    function crearEstado(regras, asentos, semente) {
+      const r = Object.assign({}, REGRAS_DEFECTO, regras || {}, { xogadores: 1 });
+      const b = asentos || ['Xogador'];
+      const e = { xogo: 'sacar', regras: r, n: 1, asentos: [typeof b[0] === 'string' ? { nome: b[0], bot: false } : Object.assign({}, b[0], { bot: false })],
+        semente: (semente === undefined ? Date.now() : semente) >>> 0, man: 0, numMan: 1, log: [], gañador: null, marcador: [0], fase: 'xogo', turno: 0 };
+      return barallarE(e);
+    }
+    function barallarE(e) { e.mazo = barallar(e, PAUS.flatMap(p => numeros(e.regras).map(n => ({ pau: p, numero: n })))); e.saidas = []; e.ultima = null; return e; }
+    const total = e => numeros(e.regras).length * 4;
+    function aplicar(eIn, ac) {
+      const e = clon(eIn), ev = [];
+      if (ac.tipo === 'BARALLAR') { barallarE(e); ev.push({ t: 'barallou' }); return { estado: e, eventos: ev }; }
+      if (ac.tipo !== 'SACAR') throw new Error('Acción descoñecida');
+      let c;
+      if (e.regras.repetir) { const ns = numeros(e.regras); c = { pau: PAUS[Math.floor(rng(e) * 4)], numero: ns[Math.floor(rng(e) * ns.length)] }; }
+      else { if (!e.mazo.length) throw new Error('Non quedan cartas'); c = e.mazo.pop(); }
+      e.ultima = c; e.saidas.push(c); if (e.saidas.length > 60) e.saidas.shift();
+      ev.push({ t: 'sacou', carta: c });
+      return { estado: e, eventos: ev };
+    }
+    function vistaPara(e, a) {
+      const v = vistaBase(e, a);
+      Object.assign(v, { ultima: e.ultima, saidas: e.saidas, quedan: e.mazo.length, total: total(e), cartas: [[]], accions: [{ tipo: 'SACAR' }, { tipo: 'BARALLAR' }] });
+      return v;
+    }
+    return { nome: 'sacar', crearEstado, aplicar, accionsPosibles: () => [{ tipo: 'SACAR' }, { tipo: 'BARALLAR' }], vistaPara, seguinteMan: e => e, decidir: () => null, REGRAS_DEFECTO };
+  })();
+
+  /* ================= PUMBA ================= */
+  // Bótase carta do mesmo pau ou número. Especiais: 2 = o seguinte rouba dúas (acumúlase), 7 = salta ao seguinte,
+  // cabalo = cambia o sentido, sota = comodín (escolles pau). Gaña quen queda sen cartas.
+  const Pumba = (function () {
+    const REGRAS_DEFECTO = { xogadores: 4, vacas: 1, tempoTurno: 0 };
+    function crearEstado(regras, asentos, semente) {
+      const e = base('pumba', Object.assign({}, REGRAS_DEFECTO, regras || {}), asentos, semente, 2, 6);
+      e.marcador = Array(e.n).fill(0); return novaMan(e, true);
+    }
+    function novaMan(e, primeira) {
+      if (!primeira) e.man = (e.man + 1) % e.n;
+      e.numMan++;
+      e.mazo = barallar(e, baralla());
+      const k = e.n <= 4 ? 7 : 5;
+      e.cartas = Array.from({ length: e.n }, () => []);
+      for (let r = 0; r < k; r++) for (let i = 0; i < e.n; i++) e.cartas[(e.man + i) % e.n].push(e.mazo.pop());
+      let c = e.mazo.pop(); while ([2, 7, 10, 11].includes(c.numero)) { e.mazo.unshift(c); c = e.mazo.pop(); }
+      e.descarte = [c]; e.pau = c.pau; e.sentido = 1; e.castigo = 0; e.roubou = false;
+      e.turno = e.man; e.fase = 'xogo'; e.resultadoMan = null; e.ultima = null;
+      return e;
+    }
+    const topo = e => e.descarte[e.descarte.length - 1];
+    function vale(e, c) {
+      if (e.castigo) return c.numero === 2;          // con castigo só se pode responder con outro 2
+      return c.numero === 10 || c.pau === e.pau || c.numero === topo(e).numero;
+    }
+    function accionsPosibles(e, a) {
+      if (e.fase !== 'xogo' || e.turno !== a) return [];
+      const leg = e.cartas[a].map((c, i) => vale(e, c) ? i : -1).filter(i => i >= 0);
+      const acc = [];
+      if (leg.length) acc.push({ tipo: 'XOGAR', cartas: leg });
+      if (!e.roubou) acc.push({ tipo: 'ROUBAR', n: e.castigo || 1 });
+      else acc.push({ tipo: 'PASAR' });
+      return acc;
+    }
+    function roubarN(e, a, n) {
+      for (let i = 0; i < n; i++) {
+        if (!e.mazo.length) { const t = e.descarte.pop(); e.mazo = barallar(e, e.descarte); e.descarte = [t]; if (!e.mazo.length) break; }
+        e.cartas[a].push(e.mazo.pop());
+      }
+    }
+    const seguinteA = (e, a, saltos) => ((a + e.sentido * (1 + (saltos || 0))) % e.n + e.n) % e.n;
+    function aplicar(eIn, ac) {
+      const e = clon(eIn), ev = [], s = ac.asento;
+      if (e.fase !== 'xogo' || e.turno !== s) throw new Error('Non é o teu turno');
+      if (ac.tipo === 'ROUBAR') {
+        if (e.roubou) throw new Error('Xa roubaches');
+        const n = e.castigo || 1; roubarN(e, s, n);
+        ev.push({ t: 'roubou', asento: s, n });
+        if (e.castigo) { e.castigo = 0; e.turno = seguinteA(e, s); e.roubou = false; }  // co castigo pérdese a quenda
+        else e.roubou = true;
+        return { estado: e, eventos: ev };
+      }
+      if (ac.tipo === 'PASAR') {
+        if (!e.roubou) throw new Error('Primeiro rouba');
+        e.roubou = false; e.turno = seguinteA(e, s); ev.push({ t: 'pasou', asento: s });
+        return { estado: e, eventos: ev };
+      }
+      if (ac.tipo !== 'XOGAR') throw new Error('Acción descoñecida');
+      const i = Number(ac.carta), c = e.cartas[s][i];
+      if (!c || !vale(e, c)) throw new Error('Esa carta non vale');
+      e.cartas[s].splice(i, 1); e.descarte.push(c); e.roubou = false;
+      e.pau = c.numero === 10 ? (PAUS.includes(ac.pau) ? ac.pau : c.pau) : c.pau;
+      e.ultima = { asento: s, carta: c };
+      ev.push({ t: 'xogou', asento: s, carta: c, pau: e.pau });
+      if (!e.cartas[s].length) {
+        e.marcador[s]++; e.fase = 'conta'; e.turno = null;
+        e.resultadoMan = { gañador: s, restantes: e.cartas.map(m => m.length), marcador: e.marcador.slice() };
+        ev.push(Object.assign({ t: 'conta' }, e.resultadoMan));
+        if (e.marcador[s] >= Math.ceil(e.regras.vacas / 2)) { e.fase = 'fin'; e.gañador = s; ev.push({ t: 'fin', asento: s }); }
+        return { estado: e, eventos: ev };
+      }
+      if (e.cartas[s].length === 1) ev.push({ t: 'pumba', asento: s });
+      let saltos = 0;
+      if (c.numero === 2) e.castigo += 2;
+      if (c.numero === 7) { saltos = 1; ev.push({ t: 'salta', asento: seguinteA(e, s) }); }
+      if (c.numero === 11) { e.sentido *= -1; ev.push({ t: 'sentido' }); if (e.n === 2) saltos = 1; }
+      e.turno = seguinteA(e, s, saltos);
+      return { estado: e, eventos: ev };
+    }
+    function seguinteMan(eIn) { const e = clon(eIn); if (e.fase !== 'conta') throw new Error('Aínda non rematou a man'); return novaMan(e, false); }
+    function vistaPara(e, a) {
+      const v = vistaBase(e, a);
+      Object.assign(v, { topo: topo(e), pau: e.pau, sentido: e.sentido, castigo: e.castigo, roubou: e.roubou, mazo: e.mazo.length, ultima: e.ultima,
+        cartas: e.cartas.map((m, i) => (i === a || e.fase !== 'xogo') ? m : m.map(() => null)), accions: a === null ? [] : accionsPosibles(e, a) });
+      return v;
+    }
+    function decidir(v) {
+      const acc = v.accions; if (!acc.length) return null;
+      const man = v.cartas[v.asento], x = acc.find(a => a.tipo === 'XOGAR');
+      if (!x) return { tipo: acc[0].tipo };
+      const cont = {}; man.forEach(c => { cont[c.pau] = (cont[c.pau] || 0) + 1; });
+      const seg = ((v.asento + v.sentido) % v.n + v.n) % v.n, ameaza = v.cartas[seg].length <= 2;
+      // garda os comodíns; se o seguinte vai ganar, mete especiais
+      const orde = x.cartas.slice().sort((i, j) => {
+        const p = c => (c.numero === 10 ? 20 : 0) - (ameaza && [2, 7].includes(c.numero) ? 30 : 0) - cont[c.pau];
+        return p(man[i]) - p(man[j]);
+      });
+      const k = orde[0], c = man[k];
+      const pau = c.numero === 10 ? Object.keys(cont).filter(p => p !== c.pau || cont[p] > 1).sort((p, q) => cont[q] - cont[p])[0] || c.pau : undefined;
+      return { tipo: 'XOGAR', carta: k, pau };
+    }
+    return { nome: 'pumba', crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan, decidir, REGRAS_DEFECTO };
+  })();
+
+  /* ================= PARELLAS (memoria) ================= */
+  // Cartas boca abaixo; voltéanse dúas por quenda. Se son do mesmo número, lévalas e repites.
+  const Parellas = (function () {
+    const REGRAS_DEFECTO = { xogadores: 2, pares: 10, tempoTurno: 0 };
+    function crearEstado(regras, asentos, semente) {
+      const e = base('parellas', Object.assign({}, REGRAS_DEFECTO, regras || {}), asentos, semente, 1, 4);
+      e.marcador = Array(e.n).fill(0);
+      const nums = barallar(e, NUMEROS).slice(0, Math.min(20, e.regras.pares));
+      let cartas = [];
+      for (const n of nums) { const ps = barallar(e, PAUS).slice(0, 2); cartas.push({ pau: ps[0], numero: n }, { pau: ps[1], numero: n }); }
+      if (e.regras.pares === 20) cartas = PAUS.flatMap(p => NUMEROS.map(n => ({ pau: p, numero: n })));
+      e.taboleiro = barallar(e, cartas).map(c => ({ c, dono: null }));
+      e.abertas = []; e.visto = []; e.turno = 0; e.fase = 'xogo'; e.numMan = 1; e.resultadoMan = null; e.xogadas = 0;
+      return e;
+    }
+    function accionsPosibles(e, a) { return e.fase === 'xogo' && e.turno === a ? [{ tipo: 'VOLTEAR' }] : []; }
+    function aplicar(eIn, ac) {
+      const e = clon(eIn), ev = [], s = ac.asento;
+      if (e.fase !== 'xogo' || e.turno !== s) throw new Error('Non é o teu turno');
+      const i = Number(ac.posicion), x = e.taboleiro[i];
+      if (!x || x.dono !== null) throw new Error('Esa carta xa non está');
+      if (e.abertas.length === 2) e.abertas = [];      // as dúas da quenda anterior tápanse
+      if (e.abertas.includes(i)) throw new Error('Xa está aberta');
+      e.abertas.push(i); if (!e.visto.includes(i)) e.visto.push(i);
+      ev.push({ t: 'voltou', asento: s, posicion: i, carta: x.c });
+      if (e.abertas.length < 2) return { estado: e, eventos: ev };
+      e.xogadas++;
+      const [a1, a2] = e.abertas, c1 = e.taboleiro[a1].c, c2 = e.taboleiro[a2].c;
+      if (c1.numero === c2.numero) {
+        e.taboleiro[a1].dono = s; e.taboleiro[a2].dono = s; e.marcador[s]++; e.abertas = [];
+        ev.push({ t: 'parella', asento: s, cartas: [c1, c2] });
+        if (e.taboleiro.every(x => x.dono !== null)) {
+          const m = Math.max(...e.marcador); e.fase = 'fin'; e.gañador = e.marcador.indexOf(m); e.turno = null;
+          e.resultadoMan = { marcador: e.marcador.slice(), xogadas: e.xogadas, empate: e.marcador.filter(x => x === m).length > 1 };
+          ev.push(Object.assign({ t: 'conta' }, e.resultadoMan)); ev.push({ t: 'fin', asento: e.gañador });
+        }
+      } else { ev.push({ t: 'falla', asento: s }); e.turno = (s + 1) % e.n; }
+      return { estado: e, eventos: ev };
+    }
+    function vistaPara(e, a) {
+      const v = vistaBase(e, a);
+      Object.assign(v, { taboleiro: e.taboleiro.map((x, i) => ({ c: x.dono !== null || e.abertas.includes(i) ? x.c : null, dono: x.dono })),
+        abertas: e.abertas, visto: e.visto.map(i => ({ i, c: e.taboleiro[i].c })).filter(o => e.taboleiro[o.i].dono === null), xogadas: e.xogadas,
+        cartas: Array.from({ length: e.n }, () => []), accions: a === null ? [] : accionsPosibles(e, a) });
+      return v;
+    }
+    // bot con memoria: lembra as cartas vistas segundo o nivel
+    function decidir(v) {
+      if (!v.accions.length) return null;
+      const memoria = v.nivel === 'dificil' ? 1 : v.nivel === 'facil' ? .35 : .7;
+      const libres = v.taboleiro.map((x, i) => x.dono === null ? i : -1).filter(i => i >= 0);
+      const abertaAgora = v.abertas.length === 1 ? v.abertas[0] : null;
+      const lembradas = v.visto.filter(o => Math.random() < memoria || o.i === abertaAgora);
+      if (abertaAgora !== null) {
+        const c = v.taboleiro[abertaAgora].c;
+        const par = lembradas.find(o => o.i !== abertaAgora && o.c.numero === c.numero);
+        if (par) return { tipo: 'VOLTEAR', posicion: par.i };
+      } else {
+        for (const o of lembradas) { const p = lembradas.find(q => q.i !== o.i && q.c.numero === o.c.numero); if (p) return { tipo: 'VOLTEAR', posicion: o.i }; }
+      }
+      const novas = libres.filter(i => !v.visto.some(o => o.i === i) && i !== abertaAgora);
+      const opc = (novas.length ? novas : libres.filter(i => i !== abertaAgora));
+      return { tipo: 'VOLTEAR', posicion: opc[Math.floor(Math.random() * opc.length)] };
+    }
+    return { nome: 'parellas', crearEstado, aplicar, accionsPosibles, vistaPara, seguinteMan: e => e, decidir, REGRAS_DEFECTO };
+  })();
+
+  return { SeteMedia, Cinquillo, Mentiroso, Burro, Trinta, Solitario, Dez, Sacar, Pumba, Parellas };
 });
 
 </script>
@@ -2635,6 +3008,86 @@ const PARELLA = Mus.PARELLA;
 /* ---------- idiomas ---------- */
 const I18N = {
   gl: {
+    X_nome_guinote: "Guiñote",
+    X_desc_guinote: "2 ou 4 · bazas, cantes e arrastre a 101",
+    X_nome_copas: "Copas",
+    X_desc_copas: "4 · non levar copas nin o cabalo de espadas",
+    X_nome_pumba: "Pumba",
+    X_desc_pumba: "2–6 · bota do mesmo pau ou número",
+    X_nome_parellas: "Parellas",
+    X_desc_parellas: "1–4 · memoria: atopa as parellas",
+    op_pares: "cartas",
+    sen_triunfo: "Sen triunfo",
+    fin_man: "Fin da man",
+    lua_x: "{n} levou todas! +20 para os demais",
+    copas_nota: "Perde quen chega a {n}; gaña quen ten menos.",
+    parellas_tag: "parellas",
+    parellas_n: "{n} parellas",
+    xogadas_n: "{n} xogadas",
+    voltea_dúas: "Volta dúas cartas",
+    empate: "Empate!",
+    roubar: "Roubar",
+    roubar_n: "Roubar {n}",
+    pumba_ev: "{n}: Pumba! Só lle queda unha",
+    rouba_ev: "{n} rouba {k}",
+    salta_ev: "{n} perde a quenda",
+    sentido_ev: "Cambia o sentido",
+    parella_ev: "{n} atopa unha parella",
+    guia_pumba: "Toca ou arrastra unha carta do mesmo pau ou número. A sota é comodín (escolles pau), o 2 fai roubar dúas, o 7 salta e o cabalo cambia o sentido.",
+    guia_parellas: "Toca dúas cartas. Se son do mesmo número, lévalas e repites; se non, pasa a quenda.",
+    normas_guinote: "<h2>Normas do guiñote</h2><p>O xogo de bazas de Aragón, a catro por parellas ou a dous. Repártense seis cartas e vólvese a seguinte: marca o triunfo.</p><h3>Valores</h3><p>As 11, tres 10, rei 4, sota 3, cabalo 2. No guiñote <b>a sota vale máis ca o cabalo</b>.</p><h3>Primeira parte: robando</h3><p>Mentres queda mazo non hai obriga: bótase o que se queira e, despois de cada baza, rouba cada un unha carta. Quen ten o 7 de triunfo pode cambialo pola mostra.</p><h3>Cantes</h3><p>Quen gaña unha baza pode cantar rei e cabalo do mesmo pau: 20, ou 40 se son de triunfo.</p><h3>Arrastre</h3><p>Cando se acaba o mazo hai que asistir, montar e fallar se se pode. A última baza vale 10.</p><h3>Partida</h3><p>Os puntos das mans vanse sumando: gaña quen chega antes a <b>101</b> (as «boas»).</p>",
+    normas_copas: "<h2>Normas de Copas</h2><p>Os Corazóns de toda a vida, coa baralla española. Catro xogadores, dez cartas cada un e sen triunfo. Sae quen ten o 2 de bastos.</p><h3>Xogo</h3><p>Hai que asistir ao pau de saída se se pode; se non, bótase calquera. Leva a baza a carta máis alta do pau de saída.</p><h3>Puntos (malos)</h3><p>Cada copa que levas é 1 punto e o <b>cabalo de espadas</b>, 10. Se levas todo (20), en vez de sumalos ti, súmanllelos aos demais: iso é <b>disparar á lúa</b>.</p><h3>Final</h3><p>Cando alguén chega á meta, gaña quen ten menos puntos.</p>",
+    normas_pumba: "<h2>Normas do Pumba</h2><p>O xogo de descarte de sempre coa baralla española, para 2 a 6. Cada quen recibe sete cartas (cinco se sodes moitos).</p><h3>Xogo</h3><p>Bótase unha carta do mesmo <b>pau</b> ou do mesmo <b>número</b> ca a de enriba. Se non tes, rouba unha; se che vale, podes botala, se non, pasa.</p><h3>Cartas especiais</h3><p><b>Sota</b>: comodín, bótase sempre e escolles o pau. <b>2</b>: o seguinte rouba dúas, salvo que responda con outro 2 (acumúlanse). <b>7</b>: o seguinte perde a quenda. <b>Cabalo</b>: cambia o sentido.</p><h3>Final</h3><p>Ao quedar cunha carta dise «Pumba!». Gaña quen queda antes sen cartas.</p>",
+    normas_parellas: "<h2>Normas de Parellas</h2><p>O xogo de memoria coas cartas do teu estilo, para xogar só ou con ata tres máis.</p><h3>Xogo</h3><p>Todas as cartas están boca abaixo. Na túa quenda voltas dúas: se son do <b>mesmo número</b> (dous reis, dous cincos…), lévalas e volves xogar; se non, tápanse e pasa a quenda.</p><h3>Final</h3><p>Cando non queda ningunha, gaña quen máis parellas leva. Con 20 cartas é rápido; con 40, un reto.</p>",
+    X_nome_sacar: "Saca unha carta",
+    X_desc_sacar: "utilidade · saca cartas ao chou da baralla",
+    f_utilidade: "Utilidades",
+    op_baralla: "cartas",
+    op_repetir: "repetir",
+    sacar_btn: "Sacar",
+    barallar_btn: "Barallar",
+    toca_baralla: "Toca a baralla",
+    non_quedan: "Non quedan cartas: baralla de novo",
+    quedan: "quedan",
+    sacadas: "sacadas",
+    N8: "oito",
+    N9: "nove",
+    guia_sacar: "Toca a baralla ou «Sacar». Con 40 cartas non hai oitos nin noves; con 48, si. Se activas «repetir», cada carta sae da baralla enteira.",
+    normas_sacar: "<h2>Saca unha carta</h2><p>Unha utilidade para cando precisades unha carta ao chou: sortear quen empeza, xogos inventados ou dinámicas na aula.</p><h3>Opcións</h3><p><b>40 cartas</b>: do as ao rei, sen oitos nin noves. <b>48 cartas</b>: a baralla completa. <b>Repetir</b>: se está activado, cada carta sae da baralla enteira e poden repetirse; se non, vaise gastando o mazo ata que barallas.</p><p>Usa as cartas, o reverso e o tapete que elixas no inicio.</p>",
+    modo_un_mobil: "Nun móbil",
+    sala_nomes: "Escribide os nomes de quen xoga. Cada rolda adiviña unha persoa distinta.",
+    sala_dez: "Agardando a que se sente a xente. Fan falta polo menos 3; os asentos baleiros non xogan.",
+    guia_dez: "Un móbil: quen adiviña non mira; os demais ven a carta e din os «pero». Online: cada quen escribe no seu. O 🎲 dá ideas.",
+    X_nome_dez: "É un 10 pero…",
+    X_desc_dez: "3–8 · festa: adiviña a túa nota",
+    f_festa: "De festa",
+    xogador_n: "Xogador {n}",
+    fan_falta_3: "Fan falta polo menos 3 persoas sentadas",
+    e_un_10_pero: "é un 10 pero…",
+    pero_ph: "o defecto que lle baixa a nota",
+    enviar: "Enviar",
+    sorpresa: "Pero sorpresa",
+    rolda_de: "Rolda {r} de {t}",
+    adivina_x: "Adiviña: {n}",
+    adivina_tag: "adiviña",
+    ensinar_carta: "Ensinar a carta aos demais",
+    dez_pasar: "{n} non pode ver a pantalla. Os demais miran a carta e, por quendas, din en voz alta «é un 10 pero…» cun defecto que deixe a nota nese número.",
+    dez_dicide: "Esta é a nota de {n}: {c}. Dicide en voz alta defectos que a deixen nun {c}. Cando acabedes, devolvédelle o móbil.",
+    xa_adivina: "Agora adiviña {n}",
+    dez_vota: "{n}: despois de escoitar os «pero», que nota tes?",
+    dez_ti_adivinas: "Ti non ves a túa carta. Le os «pero» dos demais e vota o número.",
+    dez_escribe: "{n} ten un {c}. Escribe un «pero» que deixe a nota en {c} (sen dicir o número!).",
+    dez_exacto: "{n} acertou de cheo!",
+    dez_voto: "{n} votou {v} e era un {c}",
+    dez_puntos: "+{p} para quen adiviña",
+    dez_axuda: "+1 para: {n}",
+    seguinte_rolda: "Seguinte rolda",
+    p10: "non ten ningún pero: é perfecto|sempre trae churros os domingos|ri contigo, nunca de ti|lembra os aniversarios de todo o mundo|cociña mellor ca túa avoa",
+    p_leve: "ri dos seus propios chistes antes de rematalos|chega sempre cinco minutos tarde|manda audios de tres minutos|di «literal» en cada frase|ten o móbil sempre ao 3 % de batería|leva calcetíns con sandalias no verán|tararea mentres come|non sabe virar a tortilla sen rompela",
+    p_medio: "fala da súa ex en cada cea|non deixa que ninguén toque o mando da tele|ponlle ketchup á tortilla|canta a berros no autobús|vai en chándal ata ás vodas|contesta os whatsapps ao día seguinte|ten 47 plantas e chámaas polo nome|sempre pide «unha patata» das túas",
+    p_grave: "a súa nai vive convosco|trata mal aos camareiros|fai spoiler das series|ronca coma un tractor|só fala de criptomoedas|lévase os teus táperes e non os devolve|corta as unllas no sofá|deixa o papel hixiénico sen poñer",
+    p_desastre: "é o teu xefe|esquéceche nunha gasolineira|comeu o teu bolo de aniversario antes ca ti|garda os chicles mascados na mesiña|é do equipo rival e celébrao na túa cara|lle chama «mamá» á súa parella",
+    normas_dez: "<h2>Normas de «É un 10 pero…»</h2><p>Xogo de festa para 3 a 8 persoas. En cada rolda unha persoa é quen adiviña: ten unha carta do 1 ao 10 (a sota é o 10) que <b>non pode ver</b>, pero os demais si.</p><h3>Os «pero»</h3><p>Os demais, por quendas, completan a frase «é un 10 pero…» cun defecto que baixe a nota exactamente ata o número da carta: para un 9, un defectiño; para un 1, un desastre. Non se pode dicir o número.</p><h3>Votar</h3><p>Quen adiviña escoita (ou le) os «pero» e vota un número do 1 ao 10.</p><h3>Puntos</h3><p>Acertar dá 3 puntos; quedar a un, 2; a dous, 1. Se o voto queda a un ou menos, cada persoa que deu un «pero» suma 1. Despois das roldas, gaña quen ten máis puntos.</p><h3>Modos</h3><p><b>Contra a máquina</b> é o modo dun só móbil: pásase de man en man e os «pero» dinse en voz alta. <b>Online</b>, cada quen escribe os seus no seu móbil. O dado 🎲 propón un «pero» sorpresa do nivel axeitado.</p>",
     op_maquina: "máquina",
     nv_facil: "Fácil",
     nv_normal: "Normal",
@@ -2971,6 +3424,86 @@ const I18N = {
     carta_tapada: 'carta tapada', N1: 'as', N2: 'dous', N3: 'tres', N4: 'catro', N5: 'cinco', N6: 'seis', N7: 'sete', N10: 'sota', N11: 'cabalo', N12: 'rei', de: 'de'
   },
   es: {
+    X_nome_guinote: "Guiñote",
+    X_desc_guinote: "2 o 4 · bazas, cantes y arrastre a 101",
+    X_nome_copas: "Copas",
+    X_desc_copas: "4 · no llevarse copas ni el caballo de espadas",
+    X_nome_pumba: "Pumba",
+    X_desc_pumba: "2–6 · echa del mismo palo o número",
+    X_nome_parellas: "Parejas",
+    X_desc_parellas: "1–4 · memoria: encuentra las parejas",
+    op_pares: "cartas",
+    sen_triunfo: "Sin triunfo",
+    fin_man: "Fin de la mano",
+    lua_x: "¡{n} se lo llevó todo! +20 para los demás",
+    copas_nota: "Pierde quien llega a {n}; gana quien tiene menos.",
+    parellas_tag: "parejas",
+    parellas_n: "{n} parejas",
+    xogadas_n: "{n} jugadas",
+    voltea_dúas: "Dale la vuelta a dos cartas",
+    empate: "¡Empate!",
+    roubar: "Robar",
+    roubar_n: "Robar {n}",
+    pumba_ev: "{n}: ¡Pumba! Solo le queda una",
+    rouba_ev: "{n} roba {k}",
+    salta_ev: "{n} pierde el turno",
+    sentido_ev: "Cambia el sentido",
+    parella_ev: "{n} encuentra una pareja",
+    guia_pumba: "Toca o arrastra una carta del mismo palo o número. La sota es comodín (eliges palo), el 2 hace robar dos, el 7 salta y el caballo cambia el sentido.",
+    guia_parellas: "Toca dos cartas. Si son del mismo número, te las llevas y repites; si no, pasa el turno.",
+    normas_guinote: "<h2>Normas del guiñote</h2><p>El juego de bazas de Aragón, a cuatro por parejas o a dos. Se reparten seis cartas y se vuelve la siguiente: marca el triunfo.</p><h3>Valores</h3><p>As 11, tres 10, rey 4, sota 3, caballo 2. En el guiñote <b>la sota vale más que el caballo</b>.</p><h3>Primera parte: robando</h3><p>Mientras queda mazo no hay obligación: se echa lo que se quiera y, tras cada baza, cada uno roba una carta. Quien tiene el 7 de triunfo puede cambiarlo por la muestra.</p><h3>Cantes</h3><p>Quien gana una baza puede cantar rey y caballo del mismo palo: 20, o 40 si son de triunfo.</p><h3>Arrastre</h3><p>Cuando se acaba el mazo hay que asistir, montar y fallar si se puede. La última baza vale 10.</p><h3>Partida</h3><p>Los puntos de las manos se van sumando: gana quien llega antes a <b>101</b> (las «buenas»).</p>",
+    normas_copas: "<h2>Normas de Copas</h2><p>Los Corazones de toda la vida, con la baraja española. Cuatro jugadores, diez cartas cada uno y sin triunfo. Sale quien tiene el 2 de bastos.</p><h3>Juego</h3><p>Hay que asistir al palo de salida si se puede; si no, se echa cualquiera. Se lleva la baza la carta más alta del palo de salida.</p><h3>Puntos (malos)</h3><p>Cada copa que te llevas es 1 punto y el <b>caballo de espadas</b>, 10. Si te lo llevas todo (20), en vez de sumarlos tú se los suman los demás: eso es <b>disparar a la luna</b>.</p><h3>Final</h3><p>Cuando alguien llega a la meta, gana quien tiene menos puntos.</p>",
+    normas_pumba: "<h2>Normas del Pumba</h2><p>El juego de descarte de siempre con la baraja española, para 2 a 6. Cada uno recibe siete cartas (cinco si sois muchos).</p><h3>Juego</h3><p>Se echa una carta del mismo <b>palo</b> o del mismo <b>número</b> que la de arriba. Si no tienes, roba una; si te vale, puedes echarla; si no, pasa.</p><h3>Cartas especiales</h3><p><b>Sota</b>: comodín, se echa siempre y eliges el palo. <b>2</b>: el siguiente roba dos, salvo que responda con otro 2 (se acumulan). <b>7</b>: el siguiente pierde el turno. <b>Caballo</b>: cambia el sentido.</p><h3>Final</h3><p>Al quedarte con una carta se dice «¡Pumba!». Gana quien se queda antes sin cartas.</p>",
+    normas_parellas: "<h2>Normas de Parejas</h2><p>El juego de memoria con las cartas de tu estilo, para jugar solo o con hasta tres más.</p><h3>Juego</h3><p>Todas las cartas están boca abajo. En tu turno das la vuelta a dos: si son del <b>mismo número</b> (dos reyes, dos cincos…), te las llevas y vuelves a jugar; si no, se tapan y pasa el turno.</p><h3>Final</h3><p>Cuando no queda ninguna, gana quien más parejas tiene. Con 20 cartas es rápido; con 40, un reto.</p>",
+    X_nome_sacar: "Saca una carta",
+    X_desc_sacar: "utilidad · saca cartas al azar de la baraja",
+    f_utilidade: "Utilidades",
+    op_baralla: "cartas",
+    op_repetir: "repetir",
+    sacar_btn: "Sacar",
+    barallar_btn: "Barajar",
+    toca_baralla: "Toca la baraja",
+    non_quedan: "No quedan cartas: baraja de nuevo",
+    quedan: "quedan",
+    sacadas: "sacadas",
+    N8: "ocho",
+    N9: "nueve",
+    guia_sacar: "Toca la baraja o «Sacar». Con 40 cartas no hay ochos ni nueves; con 48, sí. Si activas «repetir», cada carta sale de la baraja entera.",
+    normas_sacar: "<h2>Saca una carta</h2><p>Una utilidad para cuando necesitéis una carta al azar: sortear quién empieza, juegos inventados o dinámicas en el aula.</p><h3>Opciones</h3><p><b>40 cartas</b>: del as al rey, sin ochos ni nueves. <b>48 cartas</b>: la baraja completa. <b>Repetir</b>: si está activado, cada carta sale de la baraja entera y pueden repetirse; si no, se va gastando el mazo hasta que barajas.</p><p>Usa las cartas, el reverso y el tapete que elijas en el inicio.</p>",
+    modo_un_mobil: "En un móvil",
+    sala_nomes: "Escribid los nombres de quien juega. Cada ronda adivina una persona distinta.",
+    sala_dez: "Esperando a que se siente la gente. Hacen falta al menos 3; los asientos vacíos no juegan.",
+    guia_dez: "Un móvil: quien adivina no mira; los demás ven la carta y dicen los «pero». Online: cada uno escribe en el suyo. El 🎲 da ideas.",
+    X_nome_dez: "Es un 10 pero…",
+    X_desc_dez: "3–8 · fiesta: adivina tu nota",
+    f_festa: "De fiesta",
+    xogador_n: "Jugador {n}",
+    fan_falta_3: "Hacen falta al menos 3 personas sentadas",
+    e_un_10_pero: "es un 10 pero…",
+    pero_ph: "el defecto que le baja la nota",
+    enviar: "Enviar",
+    sorpresa: "Pero sorpresa",
+    rolda_de: "Ronda {r} de {t}",
+    adivina_x: "Adivina: {n}",
+    adivina_tag: "adivina",
+    ensinar_carta: "Enseñar la carta a los demás",
+    dez_pasar: "{n} no puede ver la pantalla. Los demás miran la carta y, por turnos, dicen en voz alta «es un 10 pero…» con un defecto que deje la nota en ese número.",
+    dez_dicide: "Esta es la nota de {n}: {c}. Decid en voz alta defectos que la dejen en un {c}. Cuando acabéis, devolvedle el móvil.",
+    xa_adivina: "Ahora adivina {n}",
+    dez_vota: "{n}: después de escuchar los «pero», ¿qué nota tienes?",
+    dez_ti_adivinas: "Tú no ves tu carta. Lee los «pero» de los demás y vota el número.",
+    dez_escribe: "{n} tiene un {c}. Escribe un «pero» que deje la nota en {c} (¡sin decir el número!).",
+    dez_exacto: "¡{n} ha acertado de lleno!",
+    dez_voto: "{n} votó {v} y era un {c}",
+    dez_puntos: "+{p} para quien adivina",
+    dez_axuda: "+1 para: {n}",
+    seguinte_rolda: "Siguiente ronda",
+    p10: "no tiene ningún pero: es perfecto|siempre trae churros los domingos|se ríe contigo, nunca de ti|recuerda los cumpleaños de todo el mundo|cocina mejor que tu abuela",
+    p_leve: "se ríe de sus propios chistes antes de terminarlos|llega siempre cinco minutos tarde|manda audios de tres minutos|dice «literal» en cada frase|tiene el móvil siempre al 3 % de batería|lleva calcetines con sandalias en verano|tararea mientras come|no sabe dar la vuelta a la tortilla sin romperla",
+    p_medio: "habla de su ex en cada cena|no deja que nadie toque el mando de la tele|le pone kétchup a la tortilla|canta a gritos en el autobús|va en chándal hasta a las bodas|contesta los whatsapps al día siguiente|tiene 47 plantas y las llama por su nombre|siempre te pide «una patata» de las tuyas",
+    p_grave: "su madre vive con vosotros|trata mal a los camareros|hace spoiler de las series|ronca como un tractor|solo habla de criptomonedas|se lleva tus táperes y no los devuelve|se corta las uñas en el sofá|deja el papel higiénico sin poner",
+    p_desastre: "es tu jefe|se olvida de ti en una gasolinera|se comió tu tarta de cumpleaños antes que tú|guarda los chicles mascados en la mesilla|es del equipo rival y lo celebra en tu cara|llama «mamá» a su pareja",
+    normas_dez: "<h2>Normas de «Es un 10 pero…»</h2><p>Juego de fiesta para 3 a 8 personas. En cada ronda una persona es quien adivina: tiene una carta del 1 al 10 (la sota es el 10) que <b>no puede ver</b>, pero los demás sí.</p><h3>Los «pero»</h3><p>Los demás, por turnos, completan la frase «es un 10 pero…» con un defecto que baje la nota exactamente hasta el número de la carta: para un 9, un defectillo; para un 1, un desastre. No se puede decir el número.</p><h3>Votar</h3><p>Quien adivina escucha (o lee) los «pero» y vota un número del 1 al 10.</p><h3>Puntos</h3><p>Acertar da 3 puntos; quedarse a uno, 2; a dos, 1. Si el voto queda a uno o menos, cada persona que dio un «pero» suma 1. Tras las rondas, gana quien tiene más puntos.</p><h3>Modos</h3><p><b>Contra la máquina</b> es el modo de un solo móvil: se pasa de mano en mano y los «pero» se dicen en voz alta. <b>Online</b>, cada uno escribe los suyos en su móvil. El dado 🎲 propone un «pero» sorpresa del nivel adecuado.</p>",
     op_maquina: "máquina",
     nv_facil: "Fácil",
     nv_normal: "Normal",
@@ -3307,6 +3840,86 @@ const I18N = {
     carta_tapada: 'carta tapada', N1: 'as', N2: 'dos', N3: 'tres', N4: 'cuatro', N5: 'cinco', N6: 'seis', N7: 'siete', N10: 'sota', N11: 'caballo', N12: 'rey', de: 'de'
   },
   ca: {
+    X_nome_guinote: "Guinyot",
+    X_desc_guinote: "2 o 4 · bases, cants i arrossegament a 101",
+    X_nome_copas: "Copes",
+    X_desc_copas: "4 · no t’enduguis copes ni el cavall d’espases",
+    X_nome_pumba: "Pumba",
+    X_desc_pumba: "2–6 · tira del mateix pal o número",
+    X_nome_parellas: "Parelles",
+    X_desc_parellas: "1–4 · memòria: troba les parelles",
+    op_pares: "cartes",
+    sen_triunfo: "Sense trumfo",
+    fin_man: "Fi de la mà",
+    lua_x: "{n} se les ha endut totes! +20 per als altres",
+    copas_nota: "Perd qui arriba a {n}; guanya qui en té menys.",
+    parellas_tag: "parelles",
+    parellas_n: "{n} parelles",
+    xogadas_n: "{n} jugades",
+    voltea_dúas: "Gira dues cartes",
+    empate: "Empat!",
+    roubar: "Robar",
+    roubar_n: "Robar {n}",
+    pumba_ev: "{n}: Pumba! Només li’n queda una",
+    rouba_ev: "{n} roba {k}",
+    salta_ev: "{n} perd el torn",
+    sentido_ev: "Canvia el sentit",
+    parella_ev: "{n} troba una parella",
+    guia_pumba: "Toca o arrossega una carta del mateix pal o número. La sota és comodí, el 2 fa robar dues, el 7 salta i el cavall canvia el sentit.",
+    guia_parellas: "Toca dues cartes. Si són del mateix número, te les endús i repeteixes.",
+    normas_guinote: "<h2>Normes del guinyot</h2><p>El joc de bases d’Aragó, a quatre per parelles o a dos. Es reparteixen sis cartes i es gira la següent: marca el trumfo. La <b>sota val més que el cavall</b>. Mentre queda pila no hi ha obligacions; quan s’acaba, cal assistir, muntar i fallar. Cants de 20 i 40, deu d’últimes, i guanya qui arriba abans a <b>101</b>.</p>",
+    normas_copas: "<h2>Normes de Copes</h2><p>Els Cors amb la baralla espanyola: quatre jugadors, deu cartes, sense trumfo, surt el 2 de bastos. Cal assistir al pal. Cada copa és 1 punt i el <b>cavall d’espases</b>, 10; si te les endús totes, sumen 20 els altres. Quan algú arriba a la meta, guanya qui en té menys.</p>",
+    normas_pumba: "<h2>Normes del Pumba</h2><p>Es tira una carta del mateix pal o número que la de dalt; si no en tens, robes. <b>Sota</b>: comodí. <b>2</b>: el següent roba dues (s’acumulen). <b>7</b>: salta el següent. <b>Cavall</b>: canvia el sentit. Guanya qui es queda abans sense cartes.</p>",
+    normas_parellas: "<h2>Normes de Parelles</h2><p>Joc de memòria: en el teu torn gires dues cartes; si són del mateix número te les endús i repeteixes. Guanya qui en té més.</p>",
+    X_nome_sacar: "Treu una carta",
+    X_desc_sacar: "utilitat · treu cartes a l’atzar",
+    f_utilidade: "Utilitats",
+    op_baralla: "cartes",
+    op_repetir: "repetir",
+    sacar_btn: "Treure",
+    barallar_btn: "Barrejar",
+    toca_baralla: "Toca la baralla",
+    non_quedan: "No queden cartes: barreja de nou",
+    quedan: "queden",
+    sacadas: "tretes",
+    N8: "vuit",
+    N9: "nou",
+    guia_sacar: "Toca la baralla o «Treure». Amb 40 cartes no hi ha vuits ni nous; amb 48, sí.",
+    normas_sacar: "<h2>Treu una carta</h2><p>Una utilitat per quan necessiteu una carta a l’atzar.</p><h3>Opcions</h3><p><b>40 cartes</b>: de l’as al rei, sense vuits ni nous. <b>48 cartes</b>: la baralla completa. <b>Repetir</b>: cada carta surt de la baralla sencera.</p>",
+    modo_un_mobil: "En un mòbil",
+    sala_nomes: "Escriviu els noms de qui juga. Cada ronda endevina una persona diferent.",
+    sala_dez: "Esperant que s’assegui la gent. Calen almenys 3; els seients buits no juguen.",
+    guia_dez: "Un mòbil: qui endevina no mira; els altres veuen la carta i diuen els «però». Online: cadascú escriu al seu. El 🎲 dona idees.",
+    X_nome_dez: "És un 10 però…",
+    X_desc_dez: "3–8 · festa: endevina la teva nota",
+    f_festa: "De festa",
+    xogador_n: "Jugador {n}",
+    fan_falta_3: "Calen almenys 3 persones assegudes",
+    e_un_10_pero: "és un 10 però…",
+    pero_ph: "el defecte que li abaixa la nota",
+    enviar: "Enviar",
+    sorpresa: "Però sorpresa",
+    rolda_de: "Ronda {r} de {t}",
+    adivina_x: "Endevina: {n}",
+    adivina_tag: "endevina",
+    ensinar_carta: "Ensenyar la carta als altres",
+    dez_pasar: "{n} no pot veure la pantalla. Els altres miren la carta i, per torns, diuen «és un 10 però…» amb un defecte que deixi la nota en aquest número.",
+    dez_dicide: "Aquesta és la nota de {n}: {c}. Digueu defectes que la deixin en un {c}. Quan acabeu, torneu-li el mòbil.",
+    xa_adivina: "Ara endevina {n}",
+    dez_vota: "{n}: després d’escoltar els «però», quina nota tens?",
+    dez_ti_adivinas: "No veus la teva carta. Llegeix els «però» dels altres i vota el número.",
+    dez_escribe: "{n} té un {c}. Escriu un «però» que deixi la nota en {c} (sense dir el número!).",
+    dez_exacto: "{n} l’ha encertat de ple!",
+    dez_voto: "{n} ha votat {v} i era un {c}",
+    dez_puntos: "+{p} per a qui endevina",
+    dez_axuda: "+1 per a: {n}",
+    seguinte_rolda: "Següent ronda",
+    p10: "no té cap però: és perfecte|sempre porta xurros els diumenges|riu amb tu, mai de tu|recorda tots els aniversaris",
+    p_leve: "riu dels seus acudits abans d’acabar-los|sempre arriba cinc minuts tard|envia àudios de tres minuts|té el mòbil sempre al 3 %|porta mitjons amb sandàlies",
+    p_medio: "parla de la seva ex a cada sopar|no deixa tocar el comandament de la tele|posa quètxup a la truita|canta a crits a l’autobús|contesta els whatsapps l’endemà",
+    p_grave: "la seva mare viu amb vosaltres|tracta malament els cambrers|fa espòilers de les sèries|ronca com un tractor|només parla de criptomonedes",
+    p_desastre: "és el teu cap|se t’oblida en una benzinera|es va menjar el teu pastís d’aniversari|guarda els xiclets mastegats a la tauleta",
+    normas_dez: "<h2>Normes de «És un 10 però…»</h2><p>Joc de festa per a 3 a 8 persones. A cada ronda una persona endevina: té una carta de l’1 al 10 (la sota és el 10) que <b>no pot veure</b>, però els altres sí.</p><h3>Els «però»</h3><p>Els altres completen «és un 10 però…» amb un defecte que abaixi la nota fins al número de la carta. No es pot dir el número.</p><h3>Votar i punts</h3><p>Qui endevina vota un número. Encertar dona 3 punts; quedar-se a un, 2; a dos, 1. Si queda a un o menys, cada persona que ha dit un «però» suma 1.</p>",
     op_maquina: "màquina",
     nv_facil: "Fàcil",
     nv_normal: "Normal",
@@ -3643,6 +4256,86 @@ const I18N = {
     carta_tapada: 'carta tapada', N1: 'as', N2: 'dos', N3: 'tres', N4: 'quatre', N5: 'cinc', N6: 'sis', N7: 'set', N10: 'sota', N11: 'cavall', N12: 'rei', de: 'de'
   },
   eu: {
+    X_nome_guinote: "Guiñotea",
+    X_desc_guinote: "2 edo 4 · bazak, kantuak eta arrastea 101era",
+    X_nome_copas: "Kopak",
+    X_desc_copas: "4 · ez eraman kopak ez ezpata-zaldia",
+    X_nome_pumba: "Pumba",
+    X_desc_pumba: "2–6 · bota palo edo zenbaki berekoa",
+    X_nome_parellas: "Bikoteak",
+    X_desc_parellas: "1–4 · memoria: aurkitu bikoteak",
+    op_pares: "kartak",
+    sen_triunfo: "Triunforik gabe",
+    fin_man: "Eskuaren amaiera",
+    lua_x: "{n}(e)k dena eraman du! +20 besteentzat",
+    copas_nota: "{n}ra iristen denak galtzen du; gutxien duenak irabazten du.",
+    parellas_tag: "bikote",
+    parellas_n: "{n} bikote",
+    xogadas_n: "{n} jokaldi",
+    voltea_dúas: "Itzuli bi karta",
+    empate: "Berdinketa!",
+    roubar: "Hartu",
+    roubar_n: "Hartu {n}",
+    pumba_ev: "{n}: Pumba! Karta bat bakarrik",
+    rouba_ev: "{n}(e)k {k} hartzen ditu",
+    salta_ev: "{n}(e)k txanda galtzen du",
+    sentido_ev: "Noranzkoa aldatzen da",
+    parella_ev: "{n}(e)k bikote bat aurkitu du",
+    guia_pumba: "Sakatu edo arrastatu palo edo zenbaki bereko karta bat. Txanka komodina da, 2ak bi hartzera behartzen du, 7ak salto egiten du eta zaldiak noranzkoa aldatzen du.",
+    guia_parellas: "Sakatu bi karta. Zenbaki berekoak badira, eraman eta errepikatu.",
+    normas_guinote: "<h2>Guiñotearen arauak</h2><p>Aragoiko baza-jokoa, lauk bikoteka edo bik. Sei karta banatzen dira eta hurrengoak triunfoa markatzen du. <b>Txankak zaldiak baino gehiago balio du</b>. Sortan kartak dauden bitartean ez dago betebeharrik; amaitzean, jarraitu, gainditu eta moztu. 20 eta 40ko kantuak, azkenekoen hamarra, eta <b>101</b>era lehenengo iristen denak irabazten du.</p>",
+    normas_copas: "<h2>Kopen arauak</h2><p>Bihotzak espainiar sortarekin: lau jokalari, hamar karta, triunforik gabe, makilako 2ak irteten du. Paloari jarraitu behar zaio. Kopa bakoitza puntu 1 da eta <b>ezpata-zaldia</b> 10; dena eramaten baduzu, besteek batzen dituzte 20ak. Helmugara norbait iristean, gutxien duenak irabazten du.</p>",
+    normas_pumba: "<h2>Pumbaren arauak</h2><p>Goikoaren palo edo zenbaki bereko karta bat botatzen da; ez baduzu, hartu. <b>Txanka</b>: komodina. <b>2</b>: hurrengoak bi hartzen ditu (metatu egiten dira). <b>7</b>: hurrengoak txanda galtzen du. <b>Zaldia</b>: noranzkoa aldatzen du. Lehenengo kartarik gabe geratzen denak irabazten du.</p>",
+    normas_parellas: "<h2>Bikoteen arauak</h2><p>Memoria-jokoa: zure txandan bi karta itzultzen dituzu; zenbaki berekoak badira, eraman eta errepikatu. Bikote gehien dituenak irabazten du.</p>",
+    X_nome_sacar: "Atera karta bat",
+    X_desc_sacar: "tresna · atera kartak zoriz",
+    f_utilidade: "Tresnak",
+    op_baralla: "kartak",
+    op_repetir: "errepikatu",
+    sacar_btn: "Atera",
+    barallar_btn: "Nahastu",
+    toca_baralla: "Sakatu sorta",
+    non_quedan: "Ez dago kartarik: nahastu berriro",
+    quedan: "geratzen",
+    sacadas: "aterata",
+    N8: "zortzi",
+    N9: "bederatzi",
+    guia_sacar: "Sakatu sorta edo «Atera». 40 kartarekin ez dago zortzirik ez bederatzirik; 48rekin, bai.",
+    normas_sacar: "<h2>Atera karta bat</h2><p>Zoriz karta bat behar duzuenerako tresna.</p><h3>Aukerak</h3><p><b>40 karta</b>: batekotik erregera, zortzirik eta bederatzirik gabe. <b>48 karta</b>: sorta osoa. <b>Errepikatu</b>: karta bakoitza sorta osotik ateratzen da.</p>",
+    modo_un_mobil: "Mugikor batean",
+    sala_nomes: "Idatzi jokalarien izenak. Txanda bakoitzean pertsona desberdin batek asmatzen du.",
+    sala_dez: "Jendea esertzeko zain. Gutxienez 3 behar dira; eserleku hutsek ez dute jokatzen.",
+    guia_dez: "Mugikor bat: asmatzaileak ez du begiratzen; besteek karta ikusi eta «baina»-k esaten dituzte. Online: bakoitzak berean idazten du. 🎲-k ideiak ematen ditu.",
+    X_nome_dez: "10 bat da, baina…",
+    X_desc_dez: "3–8 · festa: asmatu zure nota",
+    f_festa: "Festarako",
+    xogador_n: "{n}. jokalaria",
+    fan_falta_3: "Gutxienez 3 pertsona behar dira",
+    e_un_10_pero: "10 bat da, baina…",
+    pero_ph: "nota jaisten dion akatsa",
+    enviar: "Bidali",
+    sorpresa: "Ezusteko baina",
+    rolda_de: "{r}. txanda / {t}",
+    adivina_x: "Asmatzen du: {n}",
+    adivina_tag: "asmatzen",
+    ensinar_carta: "Erakutsi karta besteei",
+    dez_pasar: "{n}(e)k ezin du pantaila ikusi. Besteek karta begiratu eta, txandaka, «10 bat da, baina…» esaten dute, nota zenbaki horretan uzten duen akats batekin.",
+    dez_dicide: "Hau da {n}(r)en nota: {c}. Esan ozen {c}ean uzten duten akatsak. Amaitzean, itzuli mugikorra.",
+    xa_adivina: "Orain asmatu {n}",
+    dez_vota: "{n}: «baina»-k entzun ondoren, zein nota duzu?",
+    dez_ti_adivinas: "Ez duzu zure karta ikusten. Irakurri besteen «baina»-k eta bozkatu zenbakia.",
+    dez_escribe: "{n}(e)k {c} du. Idatzi nota {c}ean uzten duen «baina» bat (zenbakia esan gabe!).",
+    dez_exacto: "{n}(e)k erabat asmatu du!",
+    dez_voto: "{n}(e)k {v} bozkatu du eta {c} zen",
+    dez_puntos: "+{p} asmatzen duenarentzat",
+    dez_axuda: "+1: {n}",
+    seguinte_rolda: "Hurrengo txanda",
+    p10: "ez du bainarik: perfektua da|igandeetan txurroak ekartzen ditu beti|zurekin barre egiten du, ez zutaz",
+    p_leve: "bere txisteei barre egiten die amaitu aurretik|beti bost minutu berandu iristen da|hiru minutuko audioak bidaltzen ditu|mugikorra beti % 3an du",
+    p_medio: "afari guztietan bere exaz hitz egiten du|ez du telebistako agintea uzten|tortillari ketchupa botatzen dio|autobusean oihuka kantatzen du",
+    p_grave: "bere ama zuekin bizi da|zerbitzariak gaizki tratatzen ditu|telesailen spoilerrak egiten ditu|traktore baten moduan zurrunga egiten du",
+    p_desastre: "zure nagusia da|gasolindegi batean ahazten zaitu|zure urtebetetze-tarta jan zuen zu baino lehen",
+    normas_dez: "<h2>«10 bat da, baina…» arauak</h2><p>Festa-jokoa 3 eta 8 pertsona artean. Txanda bakoitzean pertsona batek asmatzen du: 1etik 10erako karta bat du (txanka 10a da) eta <b>ezin du ikusi</b>, baina besteek bai.</p><h3>«Baina»-k</h3><p>Besteek «10 bat da, baina…» osatzen dute, nota kartaren zenbakiraino jaisten duen akats batekin. Ezin da zenbakia esan.</p><h3>Bozkatu eta puntuak</h3><p>Asmatzaileak zenbaki bat bozkatzen du. Asmatzeak 3 puntu; bat aldenduta, 2; bi, 1. Bat edo gutxiago aldenduta, «baina» bat esan duen bakoitzak 1.</p>",
     op_maquina: "makina",
     nv_facil: "Erraza",
     nv_normal: "Normala",
@@ -4083,9 +4776,9 @@ document.addEventListener('pointerdown', () => { if (musica && !musicaTimer) arr
 /* ---------- transporte ---------- */
 const RITMO_BOT = [1100, 1600]; // ms entre intervencións da máquina
 const MOTORES = { mus: { motor: Mus, bot: Bot } };
-for (const x of ['brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'julepe']) MOTORES[x] = { motor: Bazas.xogo(x), bot: BotBazas };
+for (const x of ['brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'julepe', 'guinote', 'copas']) MOTORES[x] = { motor: Bazas.xogo(x), bot: BotBazas };
 MOTORES.escoba = { motor: Escoba, bot: Escoba };
-MOTORES.sieteymedia = { motor: Varios.SeteMedia, bot: Varios.SeteMedia }; MOTORES.cinquillo = { motor: Varios.Cinquillo, bot: Varios.Cinquillo }; MOTORES.mentiroso = { motor: Varios.Mentiroso, bot: Varios.Mentiroso }; MOTORES.burro = { motor: Varios.Burro, bot: Varios.Burro }; MOTORES.trintaeunha = { motor: Varios.Trinta, bot: Varios.Trinta }; MOTORES.solitario = { motor: Varios.Solitario, bot: Varios.Solitario }; MOTORES.chinchon = { motor: Chinchon, bot: Chinchon }; MOTORES.cuadrado = { motor: Cuadrado, bot: Cuadrado };
+MOTORES.sieteymedia = { motor: Varios.SeteMedia, bot: Varios.SeteMedia }; MOTORES.cinquillo = { motor: Varios.Cinquillo, bot: Varios.Cinquillo }; MOTORES.mentiroso = { motor: Varios.Mentiroso, bot: Varios.Mentiroso }; MOTORES.burro = { motor: Varios.Burro, bot: Varios.Burro }; MOTORES.trintaeunha = { motor: Varios.Trinta, bot: Varios.Trinta }; MOTORES.solitario = { motor: Varios.Solitario, bot: Varios.Solitario }; MOTORES.dez = { motor: Varios.Dez, bot: Varios.Dez }; MOTORES.sacar = { motor: Varios.Sacar, bot: Varios.Sacar }; MOTORES.pumba = { motor: Varios.Pumba, bot: Varios.Pumba }; MOTORES.parellas = { motor: Varios.Parellas, bot: Varios.Parellas }; MOTORES.chinchon = { motor: Chinchon, bot: Chinchon }; MOTORES.cuadrado = { motor: Cuadrado, bot: Cuadrado };
 function MesaLocal(regras, nome, xogoId, opts) {
   opts = opts || {};
   const codigo = opts.codigo || 'LOCAL', transmitir = opts.transmitir || (() => {});
@@ -4096,6 +4789,7 @@ function MesaLocal(regras, nome, xogoId, opts) {
   const nAsentos = regras.xogadores || 4;
   let estado = null, temporizador = null, prazo = null;
   const asentos = Array.from({ length: nAsentos }, (_, i) => i === 0 ? { nome, bot: false } : { nome: 'Bot ' + (i + 1), bot: true });
+  if (xogoId === 'dez' && regras.unMobil) asentos.forEach((a, i) => { a.bot = false; if (i > 0) a.nome = t('xogador_n', { n: i + 1 }); });
   const mesa = () => ({ codigo, xogo: xogoId, regras, empezada: !!estado, desfacer: codigo === 'LOCAL' && !Object.keys(self.remotos).length && historia.length > 0, online: codigo !== 'LOCAL', restante: prazo ? Math.max(0, Math.round((prazo - Date.now()) / 1000)) : null, asentos: asentos.map(a => Object.assign({ conectado: true }, a)) });
   const emitir = m => setTimeout(() => self.onmensaxe && self.onmensaxe(m), 0);
   if (opts.restaurar) { estado = opts.restaurar.estado; opts.restaurar.asentos.forEach((a, i) => { asentos[i] = a; }); self.asento = opts.restaurar.asento; }
@@ -4115,7 +4809,7 @@ function MesaLocal(regras, nome, xogoId, opts) {
   function programar() {
     clearTimeout(temporizador); prazo = null;
     if (!estado) return;
-    if (estado.fase === 'conta' && xogoId !== 'solitario') { temporizador = setTimeout(() => { if (estado && estado.fase === 'conta') { estado = MT.seguinteMan(estado); difundir([]); programar(); } }, eMus ? 7000 : 5000); return; }
+    if (estado.fase === 'conta' && !['solitario', 'dez', 'sacar'].includes(xogoId)) { temporizador = setTimeout(() => { if (estado && estado.fase === 'conta') { estado = MT.seguinteMan(estado); difundir([]); programar(); } }, eMus ? 7000 : 5000); return; }
     const a = activo(); if (a === null || a === undefined) return;
     // ao empezar cada rolda de mus, os bots fan sinal á súa parella se teñen algo que dicir
     if (eMus && estado.fase === 'mus' && regras.sinais) for (let b = 0; b < 4; b++) {
@@ -4128,7 +4822,7 @@ function MesaLocal(regras, nome, xogoId, opts) {
       const acc = BT.decidir(MT.vistaPara(estado, b));
       if (acc && ['SINAL', 'CUADRADO', 'CORTAR'].includes(acc.tipo)) { temporizador = setTimeout(() => { try { aplicar(b, acc); } catch (e) {} }, 900 + Math.random() * 700); return; }
     }
-    if (asentos[a].bot) temporizador = setTimeout(() => { if (activo() !== a) return; let acc = decidirBot(BT, MT.vistaPara(estado, a)); try { aplicar(a, acc); } catch (er) { const v2 = MT.vistaPara(estado, a); v2.nivel = regras.nivel; acc = BT.decidir(v2); aplicar(a, acc); } }, RITMO_BOT[0] + Math.random() * (RITMO_BOT[1] - RITMO_BOT[0]));
+    if (asentos[a].bot && xogoId !== 'dez') temporizador = setTimeout(() => { if (activo() !== a) return; let acc = decidirBot(BT, MT.vistaPara(estado, a)); try { aplicar(a, acc); } catch (er) { const v2 = MT.vistaPara(estado, a); v2.nivel = regras.nivel; acc = BT.decidir(v2); aplicar(a, acc); } }, RITMO_BOT[0] + Math.random() * (RITMO_BOT[1] - RITMO_BOT[0]));
     else if (regras.tempoTurno > 0) {
       prazo = Date.now() + regras.tempoTurno * 1000;
       temporizador = setTimeout(() => { if (activo() !== a) return; const acc = !eMus ? BT.decidir(MT.vistaPara(estado, a)) : estado.fase === 'mus' ? { tipo: 'MUS' } : estado.fase === 'descarte' ? { tipo: 'DESCARTAR', cartas: [0] } : estado.fase === 'declarar' ? { tipo: 'DECLARAR' } : (estado.lance && estado.lance.envite ? { tipo: 'NON_QUERO' } : { tipo: 'PASAR' }); aplicar(a, acc); }, regras.tempoTurno * 1000);
@@ -4152,7 +4846,18 @@ function MesaLocal(regras, nome, xogoId, opts) {
     try {
       if (m.tipo === 'crear' || m.tipo === 'unirse') { emitir({ tipo: 'mesa', codigo, asento: self.asento, mesa: Object.assign(mesa(), { anfitrion: true }) }); difundir([]); if (estado) programar(); }
       else if (m.tipo === 'asento') { const d = Number(m.asento); if (!estado && asentos[d].bot) { [asentos[d], asentos[self.asento]] = [asentos[self.asento], asentos[d]]; self.asento = d; emitir({ tipo: 'mesa', codigo, asento: d, mesa: Object.assign(mesa(), { anfitrion: true }) }); difundir([]); } }
-      else if (m.tipo === 'empezar') { try { localStorage.removeItem('baralla-partida'); } catch (e) {} estado = MT.crearEstado(regras, asentos, regras.semente); programar(); difundir([{ t: 'empezou' }]); }
+      else if (m.tipo === 'renomear') { if (!estado && asentos[m.asento]) { asentos[m.asento].nome = String(m.nome || '').slice(0, 18) || t('xogador_n', { n: m.asento + 1 }); } }
+      else if (m.tipo === 'empezar') {
+        try { localStorage.removeItem('baralla-partida'); } catch (e) {}
+        if (xogoId === 'dez' && !regras.unMobil) { // online: xogan só as persoas sentadas
+          const persoas = asentos.map((a, i) => ({ a, i })).filter(x => !x.a.bot);
+          if (persoas.length < 3) { emitir({ tipo: 'erro', mensaxe: t('fan_falta_3') }); return; }
+          const novos = {}; persoas.forEach((x, k) => { if (self.remotos[x.i] !== undefined) novos[k] = self.remotos[x.i]; if (x.i === self.asento) self.asento = k; });
+          asentos.length = 0; persoas.forEach(x => asentos.push(x.a)); self.remotos = novos; regras.xogadores = asentos.length;
+          for (const [k, id] of Object.entries(novos)) transmitir({ tipo: 'mesa', para: id, codigo, asento: Number(k), mesa: Object.assign(mesa(), { anfitrion: false }) });
+        }
+        estado = MT.crearEstado(regras, asentos, regras.semente); programar(); difundir([{ t: 'empezou' }]);
+      }
       else if (m.tipo === 'accion') { if (m.accion.tipo === 'SINAL' && eMus) emitir({ tipo: 'eventos', eventos: [{ t: 'sinalPropia', sinal: m.accion.sinal }] }); aplicar(self.asento, m.accion); }
       else if (m.tipo === 'seguinteMan') { if (estado.fase === 'conta' || (xogoId === 'solitario' && estado.fase === 'fin')) { historia.length = 0; estado = MT.seguinteMan(estado); programar(); difundir([]); } }
       else if (m.tipo === 'desfacer') { if (historia.length && podeDesfacer()) { estado = JSON.parse(historia.pop()); programar(); difundir([{ t: 'desfeito' }]); } else emitir({ tipo: 'erro', mensaxe: t('nada_desfacer') }); }
@@ -4284,9 +4989,9 @@ let ditos = ['', '', '', ''];
 let ultimaMan = 0, eraMeuTurno = false, restante = null, relogho = null, ordagoArmado = false;
 const cartasPrevias = { 0: [], 1: [], 2: [], 3: [] };
 let manPintada = 0;
-const regras = { reis: 8, meta: 40, vacas: 1, descarte: 'libre', tempoTurno: 0, sinais: true, ordago: true, xogadores: 4, montar: 'sempre', metaEscoba: 21, limite: 100, metaSub: 5, metaCuad: 5, rondas: 'curta', voltas: 2, vidas: 3, fichas: 20, roubar: 1, nivel: 'normal', retoDia: 0 };
-const RANGOS = { brisca: [2, 4], tutecabron: [3, 4], escoba: [2, 3, 4], chinchon: [2, 3, 4], sieteymedia: [2, 3, 4, 5, 6], cinquillo: [2, 3, 4, 5, 6], mentiroso: [3, 4, 5, 6], burro: [2, 3, 4, 5, 6], trintaeunha: [2, 3, 4, 5, 6], julepe: [3, 4, 5, 6], solitario: [1] };
-function regrasPara(x) { const r = Object.assign({}, regras); if (RANGOS[x]) r.xogadores = RANGOS[x].includes(r.xogadores) ? r.xogadores : RANGOS[x][RANGOS[x].length - 1]; else r.xogadores = 4; if (x === 'escoba') r.meta = r.metaEscoba; if (x === 'subastado') r.meta = r.metaSub; if (x === 'cuadrado') r.meta = r.metaCuad;  if (['tute', 'subastado', 'pocha', 'cuadrado'].includes(x)) r.xogadores = 4; if (x === 'solitario' && r.retoDia) { const d = new Date(); r.reto = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); r.semente = Number(r.reto.replace(/-/g, '')) * 7919; r.roubar = 1; } return r; }
+const regras = { reis: 8, meta: 40, vacas: 1, descarte: 'libre', tempoTurno: 0, sinais: true, ordago: true, xogadores: 4, montar: 'sempre', metaEscoba: 21, limite: 100, metaSub: 5, metaCuad: 5, rondas: 'curta', voltas: 2, vidas: 3, fichas: 20, roubar: 1, nivel: 'normal', retoDia: 0, baralla: 40, repetir: 0, pares: 10, metaCopas: 50 };
+const RANGOS = { brisca: [2, 4], tutecabron: [3, 4], escoba: [2, 3, 4], chinchon: [2, 3, 4], sieteymedia: [2, 3, 4, 5, 6], cinquillo: [2, 3, 4, 5, 6], mentiroso: [3, 4, 5, 6], burro: [2, 3, 4, 5, 6], trintaeunha: [2, 3, 4, 5, 6], julepe: [3, 4, 5, 6], solitario: [1], dez: [3, 4, 5, 6, 7, 8], sacar: [1], guinote: [2, 4], copas: [4], pumba: [2, 3, 4, 5, 6], parellas: [1, 2, 3, 4] };
+function regrasPara(x) { const r = Object.assign({}, regras); if (RANGOS[x]) r.xogadores = RANGOS[x].includes(r.xogadores) ? r.xogadores : RANGOS[x][RANGOS[x].length - 1]; else r.xogadores = 4; if (x === 'escoba') r.meta = r.metaEscoba; if (x === 'subastado') r.meta = r.metaSub; if (x === 'cuadrado') r.meta = r.metaCuad;  if (['tute', 'subastado', 'pocha', 'cuadrado'].includes(x)) r.xogadores = 4; if (x === 'copas') r.meta = r.metaCopas; if (x === 'guinote') r.meta = 101; if (x === 'dez') { r.unMobil = modo === 'local'; if (!r.unMobil) r.xogadores = 8; } if (x === 'solitario' && r.retoDia) { const d = new Date(); r.reto = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); r.semente = Number(r.reto.replace(/-/g, '')) * 7919; r.roubar = 1; } return r; }
 try { const g = JSON.parse(localStorage.getItem('mus-regras') || 'null'); if (g) Object.assign(regras, g); } catch (e) {}
 function gardarRegras() { try { localStorage.setItem('mus-regras', JSON.stringify(regras)); } catch (e) {} }
 
@@ -4294,15 +4999,22 @@ function gardarRegras() { try { localStorage.setItem('mus-regras', JSON.stringif
 const CICLOS = [
   { regra: 'reis', etiqueta: 'reis', xogos: ['mus'], valores: [8, 4], texto: v => String(v) },
   { regra: 'meta', etiqueta: 'pedras', xogos: ['mus'], valores: [40, 30], texto: v => String(v) },
-  { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['brisca'], valores: [4, 2], texto: v => String(v) },
+  { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['brisca', 'guinote'], valores: [4, 2], texto: v => String(v) },
+  { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['pumba'], valores: [4, 2, 3, 5, 6], texto: v => String(v) },
+  { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['parellas'], valores: [2, 1, 3, 4], texto: v => String(v) },
+  { regra: 'pares', etiqueta: 'cartas', xogos: ['parellas'], valores: [10, 20], texto: v => String(v * 2) },
+  { regra: 'metaCopas', etiqueta: 'puntos_op', xogos: ['copas'], valores: [50, 100], texto: v => String(v) },
   { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['tutecabron'], valores: [4, 3], texto: v => String(v) },
   { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['escoba', 'chinchon'], valores: [2, 3, 4], texto: v => String(v) },
   { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['sieteymedia', 'cinquillo', 'burro', 'trintaeunha'], valores: [2, 3, 4, 5, 6], texto: v => String(v) },
   { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['mentiroso', 'julepe'], valores: [3, 4, 5, 6], texto: v => String(v) },
+  { regra: 'xogadores', etiqueta: 'xogadores', xogos: ['dez'], valores: [3, 4, 5, 6, 7, 8], texto: v => String(v) },
+  { regra: 'baralla', etiqueta: 'baralla', xogos: ['sacar'], valores: [40, 48], texto: v => String(v) },
+  { regra: 'repetir', etiqueta: 'repetir', xogos: ['sacar'], valores: [0, 1], texto: v => t(v ? 'si' : 'non') },
   { regra: 'roubar', etiqueta: 'roubar', xogos: ['solitario'], valores: [1, 3], texto: v => String(v) },
   { regra: 'retoDia', etiqueta: 'reto', xogos: ['solitario'], valores: [0, 1], texto: v => v ? '✓' : '—' },
   { regra: 'fichas', etiqueta: 'fichas', xogos: ['julepe'], valores: [20, 10, 40], texto: v => String(v) },
-  { regra: 'voltas', etiqueta: 'voltas', xogos: ['sieteymedia', 'julepe'], valores: [2, 1, 3], texto: v => String(v) },
+  { regra: 'voltas', etiqueta: 'voltas', xogos: ['sieteymedia', 'julepe', 'dez'], valores: [2, 1, 3], texto: v => String(v) },
   { regra: 'vidas', etiqueta: 'vidas', xogos: ['trintaeunha'], valores: [3, 5], texto: v => String(v) },
   { regra: 'metaEscoba', etiqueta: 'puntos_op', xogos: ['escoba'], valores: [21, 15, 31], texto: v => String(v) },
   { regra: 'limite', etiqueta: 'limite', xogos: ['chinchon'], valores: [100, 50], texto: v => String(v) },
@@ -4311,26 +5023,26 @@ const CICLOS = [
   { regra: 'rondas', etiqueta: 'rondas', xogos: ['pocha'], valores: ['curta', 'longa'], texto: v => v === 'curta' ? '10' : '20' },
   { regra: 'montar', etiqueta: 'montar', xogos: ['tute'], valores: ['sempre', 'compañeiro'], texto: v => t(v === 'sempre' ? 'montar_sempre' : 'montar_comp') },
   { regra: 'vacas', etiqueta: 'vacas', xogos: ['mus'], valores: [1, 3, 5], texto: v => String(v) },
-  { regra: 'vacas', etiqueta: 'mans', xogos: ['brisca', 'tute', 'tutecabron', 'cinquillo', 'mentiroso'], valores: [1, 3, 5], texto: v => String(v) },
+  { regra: 'vacas', etiqueta: 'mans', xogos: ['brisca', 'tute', 'tutecabron', 'cinquillo', 'mentiroso', 'pumba'], valores: [1, 3, 5], texto: v => String(v) },
   { regra: 'descarte', etiqueta: 'descarte', xogos: ['mus'], valores: ['libre', 'limitado'], texto: v => v === 'libre' ? '1–4' : '1–3' },
-  { regra: 'nivel', etiqueta: 'maquina', xogos: ['mus', 'brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe'], valores: ['normal', 'dificil', 'facil'], texto: v => t('nv_' + v) },
-  { regra: 'tempoTurno', etiqueta: 'tempo', xogos: ['mus', 'brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe'], valores: [0, 15, 30, 60], texto: v => v ? v + '″' : '∞' }
+  { regra: 'nivel', etiqueta: 'maquina', xogos: ['guinote', 'copas', 'pumba', 'parellas', 'mus', 'brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe'], valores: ['normal', 'dificil', 'facil'], texto: v => t('nv_' + v) },
+  { regra: 'tempoTurno', etiqueta: 'tempo', xogos: ['guinote', 'copas', 'pumba', 'mus', 'brisca', 'tute', 'tutecabron', 'subastado', 'pocha', 'escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe'], valores: [0, 15, 30, 60], texto: v => v ? v + '″' : '∞' }
 ];
 const XOGOS = [ // por familias: tutes; bazas e envites; captura e escaleiras; sumas; enxeño e sorte
   { id: 'tute' }, { id: 'subastado' }, { id: 'tutecabron' },
-  { id: 'mus' }, { id: 'brisca' }, { id: 'solitario' },
-  { id: 'pocha' }, { id: 'escoba' }, { id: 'cinquillo' },
+  { id: 'mus' }, { id: 'brisca' }, { id: 'guinote' }, { id: 'solitario' },
+  { id: 'pocha' }, { id: 'copas' }, { id: 'escoba' }, { id: 'cinquillo' },
   { id: 'chinchon' }, { id: 'trintaeunha' }, { id: 'sieteymedia' },
-  { id: 'cuadrado' }, { id: 'mentiroso' }, { id: 'burro' }
+  { id: 'cuadrado' }, { id: 'mentiroso' }, { id: 'pumba' }, { id: 'burro' }, { id: 'parellas' }, { id: 'dez' }, { id: 'sacar' }
 ];
 const PROXIMOS = [];
 const META = { // xogadores posibles e familia de cada xogo, para o filtro
   tute: [[4], 'bazas'], subastado: [[4], 'bazas'], tutecabron: [[3, 4], 'bazas'], mus: [[4], 'envites'], brisca: [[2, 4], 'bazas'], solitario: [[1], 'so'],
   pocha: [[4], 'bazas'], escoba: [[2, 3, 4], 'sumas'], cinquillo: [[2, 3, 4, 5, 6], 'xogadas'], chinchon: [[2, 3, 4], 'xogadas'], trintaeunha: [[2, 3, 4, 5, 6], 'sumas'],
-  sieteymedia: [[2, 3, 4, 5, 6], 'sumas'], cuadrado: [[4], 'xogadas'], mentiroso: [[3, 4, 5, 6], 'envites'], burro: [[2, 3, 4, 5, 6], 'xogadas'] };
-const FILTRO_XOG = ['todos', 1, 2, 3, 4, 5], FILTRO_TIPO = ['todos', 'bazas', 'envites', 'sumas', 'xogadas', 'so'];
+  sieteymedia: [[2, 3, 4, 5, 6], 'sumas'], cuadrado: [[4], 'xogadas'], mentiroso: [[3, 4, 5, 6], 'envites'], burro: [[2, 3, 4, 5, 6], 'xogadas'], dez: [[3, 4, 5, 6, 7, 8], 'festa'], sacar: [[1, 2, 3, 4, 5, 6, 7, 8], 'utilidade'], guinote: [[2, 4], 'bazas'], copas: [[4], 'bazas'], pumba: [[2, 3, 4, 5, 6], 'xogadas'], parellas: [[1, 2, 3, 4], 'festa'] };
+const FILTRO_XOG = ['todos', 1, 2, 3, 4, 5], FILTRO_TIPO = ['todos', 'bazas', 'envites', 'sumas', 'xogadas', 'festa', 'so', 'utilidade'];
 let filtroXog = 'todos', filtroTipo = 'todos';
-function pasaFiltro(id) { const [n, tipo] = META[id]; return (filtroXog === 'todos' || n.includes(filtroXog) || (filtroXog === 5 && n.includes(6))) && (filtroTipo === 'todos' || tipo === filtroTipo); }
+function pasaFiltro(id) { const [n, tipo] = META[id]; return (filtroXog === 'todos' || n.includes(filtroXog) || (filtroXog === 5 && (n.includes(5) || n.includes(6)))) && (filtroTipo === 'todos' || tipo === filtroTipo); }
 function pintarFiltros() {
   const fx = $('#filtro-xog'), ft = $('#filtro-tipo');
   fx.textContent = filtroXog === 'todos' ? t('f_xogadores') : t('f_n_xog', { n: filtroXog === 5 ? '5–6' : filtroXog });
@@ -4348,6 +5060,8 @@ function pintarXogos() {
     b.onclick = () => { xogoActual = x.id; try { localStorage.setItem('mus-xogo', xogoActual); } catch (e) {} pintarXogos(); pintarCiclos(); pintarNivel(); son('tic'); };
     c.appendChild(b);
   }
+  $('#modo button[data-v=local]').textContent = t(xogoActual === 'dez' ? 'modo_un_mobil' : 'modo_local');
+  $('#modo').classList.toggle('oculto', ['solitario', 'sacar'].includes(xogoActual));
   $('#desc-xogo').innerHTML = `<b>${t('X_nome_' + xogoActual)}</b> · ${t('X_desc_' + xogoActual)}`;
   pintarFiltros();
   $('#mais-xogos').classList.toggle('oculto', !PROXIMOS.length);
@@ -4445,11 +5159,11 @@ $('#entrar').onclick = async () => {
   try { localStorage.setItem('mus-nome', nome); localStorage.setItem('mus-servidor', $('#servidor').value); } catch (e) {}
   mostrarErro('');
   const codigo = $('#codigo').value.trim().toUpperCase();
-  if (modo === 'local' || xogoActual === 'solitario') mesa = MesaLocal(regrasPara(xogoActual), nome, xogoActual);
+  if (modo === 'local' || ['solitario', 'sacar'].includes(xogoActual)) mesa = MesaLocal(regrasPara(xogoActual), nome, xogoActual);
   else if (codigo) mesa = MesaConvidado(codigo, nome);
   else mesa = MesaAnfitrion(regrasPara(xogoActual), nome, xogoActual);
   mesa.onmensaxe = recibir;
-  if (modo === 'online' && codigo && xogoActual !== 'solitario') mesa.enviar({ tipo: 'unirse', codigo, nome });
+  if (modo === 'online' && codigo && !['solitario', 'sacar'].includes(xogoActual)) mesa.enviar({ tipo: 'unirse', codigo, nome });
   else mesa.enviar({ tipo: 'crear', nome, xogo: xogoActual, regras: regrasPara(xogoActual) });
   $('#entrar').disabled = true;
   son('tic');
@@ -4539,8 +5253,8 @@ function recibir(m) {
   if (m.tipo === 'desconexion') { if (!$('#mesa').classList.contains('oculto')) avisar(t('desconexion')); return; }
   if (m.tipo === 'chat') { mostrarChat(m); return; }
   if (m.tipo === 'reconectando') { avisar(t('reconectando', { n: m.intento })); return; }
-  if (m.tipo === 'mesa' && m.mesa.xogo === 'solitario' && !m.mesa.empezada) { resumo = m.mesa; mesa.enviar({ tipo: 'empezar' }); return; }
-  if (m.tipo === 'mesa') { resumo = m.mesa; $('#sala').classList.remove('oculto'); $('#empezar').classList.toggle('oculto', !mesa.anfitrion); $('#agardando').classList.toggle('oculto', !!mesa.anfitrion); $('#sala-codigo').textContent = m.codigo === 'LOCAL' ? t('contra_maquina') : m.codigo; $('#compartir').classList.toggle('oculto', m.codigo === 'LOCAL'); $('#compartir').dataset.codigo = m.codigo; pintarSala(); return; }
+  if (m.tipo === 'mesa' && ['solitario', 'sacar'].includes(m.mesa.xogo) && !m.mesa.empezada) { resumo = m.mesa; mesa.enviar({ tipo: 'empezar' }); return; }
+  if (m.tipo === 'mesa') { resumo = m.mesa; $('#sala').classList.remove('oculto'); $('#empezar').classList.toggle('oculto', !mesa.anfitrion); $('#agardando').classList.toggle('oculto', !!mesa.anfitrion); $('#sala-codigo').textContent = m.codigo === 'LOCAL' ? t(m.mesa.xogo === 'dez' ? 'modo_un_mobil' : 'contra_maquina').toLowerCase() : m.codigo; $('#compartir').classList.toggle('oculto', m.codigo === 'LOCAL'); $('#compartir').dataset.codigo = m.codigo; pintarSala(); return; }
   if (m.tipo === 'vista' && m.vista && MESA_C.includes(m.vista.xogo)) { resumo = m.mesa; if (!resumo.empezada) { pintarSala(); return; } vistaB = m.vista; vistaC = m.vista; restante = resumo.restante ?? null; if ($('#mesa-c').classList.contains('oculto')) { $('#inicio').classList.add('oculto'); $('#mesa-c').classList.remove('oculto'); clearInterval(relogho); relogho = setInterval(ticC, 1000); } pintarC(); return; }
   if (m.tipo === 'eventos' && vistaC) { m.eventos.forEach(eventoC); return; }
   if (m.tipo === 'vista' && m.vista && m.vista.xogo && m.vista.xogo !== 'mus') { resumo = m.mesa; if (!resumo.empezada) { pintarSala(); return; } vistaB = m.vista; restante = resumo.restante ?? null; if ($('#mesa-b').classList.contains('oculto')) { $('#inicio').classList.add('oculto'); $('#mesa-b').classList.remove('oculto'); clearInterval(relogho); relogho = setInterval(ticB, 1000); } pintarB(); return; }
@@ -4560,6 +5274,11 @@ function tic() {
 
 function pintarSala() {
   const cont = $('#sala-asentos'); cont.innerHTML = '';
+  const txs = document.querySelector('#sala [data-i18n=sala_texto]'); if (txs) txs.textContent = t(resumo.xogo === 'dez' && resumo.regras.unMobil ? 'sala_nomes' : resumo.xogo === 'dez' ? 'sala_dez' : 'sala_texto');
+  if (resumo.xogo === 'dez' && resumo.regras.unMobil) {
+    resumo.asentos.forEach((a, i) => { const inp = document.createElement('input'); inp.type = 'text'; inp.value = a.nome; inp.maxLength = 18; inp.className = 'nome-xog'; inp.onchange = () => mesa.enviar({ tipo: 'renomear', asento: i, nome: inp.value }); cont.appendChild(inp); });
+    return;
+  }
   resumo.asentos.forEach((a, i) => {
     const b = document.createElement('button'); b.type = 'button';
     b.className = i === mesa.asento ? 'eu' : '';
@@ -4724,8 +5443,10 @@ function nomeEquipo(v, q) {
 function pintarMarcador(cont, v) {
   const items = [];
   const xogoPor = v.xogo;
+  if (xogoPor === 'sacar') { cont.innerHTML = `<div class="chip-m eu"><span>${t('X_nome_sacar')}</span><b>${v.regras.repetir ? v.saidas.length : v.quedan + '/' + v.total}</b><small>${t(v.regras.repetir ? 'sacadas' : 'quedan')}</small></div>`; return; }
   if (xogoPor === 'solitario') { cont.innerHTML = `<div class="chip-m eu"><span>${v.regras.reto ? t('reto_do', { d: v.regras.reto.slice(8) + '/' + v.regras.reto.slice(5, 7) }) : nomeB(0)}</span><b>${v.naFund}/40</b><small>${t('movs_n', { n: v.movementos })}</small></div>`; return; }
-  if (['pocha', 'subastado', 'chinchon', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe'].includes(xogoPor)) {
+  if (xogoPor === 'guinote') { for (let q = 0; q < v.vacas.length; q++) items.push({ nome: v.n === 4 ? t(q === v.parella ? 'nos' : 'eles') : nomeB(q), valor: v.marcador[q], eu: q === v.parella, det: t('a_meta', { n: 101 }) }); cont.innerHTML = items.map(x => `<div class="chip-m${x.eu ? ' eu' : ''}"><span>${x.nome}</span><b>${x.valor}</b><small>${x.det}</small></div>`).join(''); return; }
+  if (['pocha', 'subastado', 'chinchon', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'julepe', 'dez', 'copas', 'pumba', 'parellas'].includes(xogoPor)) {
     for (let a = 0; a < v.n; a++) {
       let valor = v.marcador[a], det = '';
       if (xogoPor === 'pocha' && v.apostas && v.apostas[a] !== null) det = t('aposta_det', { a: v.apostas[a], b: v.bazasGañadas[a] });
@@ -4734,6 +5455,10 @@ function pintarMarcador(cont, v) {
       if (xogoPor === 'sieteymedia') det = a === v.banca ? t('banca') : t('fichas');
       if (xogoPor === 'julepe') det = v.activos && v.fase === 'xogo' ? (v.activos[a] ? t('bazas_n', { n: v.bazasGañadas[a] }) : t('pasa_tag')) : t('fichas');
       if (['cinquillo', 'mentiroso'].includes(xogoPor)) det = t('cartas_n', { n: v.cartas[a].length });
+      if (xogoPor === 'dez') det = a === v.adivina ? t('adivina_tag') : t('puntos');
+      if (xogoPor === 'copas') det = v.bazasGañadas ? t('bazas_n', { n: v.bazasGañadas[a] }) : t('puntos');
+      if (xogoPor === 'pumba') det = t('cartas_n', { n: v.cartas[a].length });
+      if (xogoPor === 'parellas') det = t('parellas_tag');
       items.push({ nome: nomeB(a), valor, eu: a === v.asento, fora: (v.fora && v.fora[a]) || (xogoPor === 'trintaeunha' && v.marcador[a] <= 0), det });
     }
   } else if (['escoba', 'cuadrado'].includes(xogoPor)) {
@@ -4754,6 +5479,10 @@ function extraAsentoB(v, i) {
 function contaBazasHTML(v) {
   const r = v.resultadoMan || {};
   if (r.senPoxa) return `<h3>${t('sen_poxa')}</h3>`;
+  if (v.xogo === 'guinote') { const tit = v.fase === 'fin' ? (v.n === 4 ? t(v.gañador === v.parella ? 'ganamos' : 'ganaron') : t('gaña_x', { n: nomeB(v.gañador) })) : t('fin_man');
+    return `<h3>${tit}</h3><table>${r.puntos.map((p, q) => `<tr><td>${nomeEquipo(v, q)}</td><td>+${p}</td><td>${r.marcador[q]}</td></tr>`).join('')}</table><p style="margin:0 0 6px">${t('a_meta', { n: 101 })}</p>`; }
+  if (v.xogo === 'copas') { const tit = v.fase === 'fin' ? t('gaña_x', { n: nomeB(v.gañador) }) : r.lua >= 0 ? t('lua_x', { n: nomeB(r.lua) }) : t('fin_man');
+    return `<h3>${tit}</h3><table>${r.puntos.map((p, a) => `<tr><td>${nomeB(a)}</td><td>${p}</td><td>+${r.suma[a]}</td><td>${r.marcador[a]}</td></tr>`).join('')}</table><p style="margin:0 0 6px">${t('copas_nota', { n: v.regras.meta })}</p>`; }
   if (v.xogo === 'julepe') {
     if (r.ninguen) return `<h3>${t('ninguen_entra', { n: r.bote })}</h3>`;
     const tit = v.fase === 'fin' ? t('gaña_x', { n: nomeB(v.gañador) }) : r.julepe.length ? t('julepe_x', { n: r.julepe.map(nomeB).join(', ') }) : t('reparto_bote', { n: r.bote });
@@ -4880,8 +5609,8 @@ function pintarB() {
   pintarMarcador($('#chips-b'), v);
   // triunfo e mazo
   const tr = $('#triunfo-b');
-  tr.innerHTML = !v.triunfo ? `<span>${v.contrato ? '' : t('sen_pinta')}</span>` : (v.muestra ? `<img src="${skin.carta(v.muestra.pau, v.muestra.numero)}" alt="${nomeCarta(v.muestra)}">` : `<img src="${urlCarta(skin.id, 'icono_' + v.triunfo)}" alt="" style="transform:none;width:22px;margin:0">`) + `<span>${t('triunfo')}: <b>${nomePau(v.triunfo)}</b></span>`;
-  $('#mazo-b').textContent = v.xogo === 'brisca' ? t('mazo_n', { n: v.mazo + (v.muestra ? 1 : 0) })
+  tr.innerHTML = !v.triunfo ? `<span>${v.xogo === 'copas' ? t('sen_triunfo') : v.contrato ? '' : t('sen_pinta')}</span>` : (v.muestra ? `<img src="${skin.carta(v.muestra.pau, v.muestra.numero)}" alt="${nomeCarta(v.muestra)}">` : `<img src="${urlCarta(skin.id, 'icono_' + v.triunfo)}" alt="" style="transform:none;width:22px;margin:0">`) + `<span>${t('triunfo')}: <b>${nomePau(v.triunfo)}</b></span>`;
+  $('#mazo-b').textContent = ['brisca', 'guinote'].includes(v.xogo) ? t('mazo_n', { n: v.mazo + (v.muestra ? 1 : 0) })
     : v.xogo === 'pocha' ? t('ronda_n', { r: v.ronda + 1, t: v.totalRondas, c: v.cartasMan })
     : v.xogo === 'julepe' ? t('bote_n', { n: v.bote })
     : v.xogo === 'subastado' && v.contrato ? t('contrato', { n: nomeB(v.licitador), v: v.contrato })
@@ -4956,7 +5685,7 @@ function eventoB(e) {
 }
 
 /* ---------- mesa de escoba, chinchón e cuadrado ---------- */
-const MESA_C = ['escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'solitario'];
+const MESA_C = ['escoba', 'chinchon', 'cuadrado', 'sieteymedia', 'cinquillo', 'mentiroso', 'burro', 'trintaeunha', 'solitario', 'dez', 'sacar', 'pumba', 'parellas'];
 const NUMS_BARALLA = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
 let vistaC = null, selC = null, eraMeuTurnoC = false;
 function ticC() { if (restante === null || !vistaC) return; restante = Math.max(0, restante - 1); if (vistaC.turno === vistaC.asento && vistaC.fase === 'xogo') $('#eu-c-estado').textContent = restante + ' s'; }
@@ -4969,7 +5698,7 @@ function pintarC() {
   const me = v.asento;
   $('#info-c').textContent = t('X_nome_' + v.xogo) + ' · ' + t('man_n', { n: v.numMan }) + (resumo && resumo.codigo !== 'LOCAL' ? ' · ' + resumo.codigo : '');
   pintarMarcador($('#chips-c'), v);
-  $('#extra-c').textContent = v.xogo === 'chinchon' ? t('limite_n', { n: v.regras.limite }) : ['escoba', 'cuadrado'].includes(v.xogo) ? t('a_meta', { n: v.regras.meta }) : v.xogo === 'sieteymedia' ? t('man_de', { n: v.numMan, t: v.regras.voltas * v.n }) : '';
+  $('#extra-c').textContent = v.xogo === 'sacar' ? '' : v.xogo === 'chinchon' ? t('limite_n', { n: v.regras.limite }) : ['escoba', 'cuadrado'].includes(v.xogo) ? t('a_meta', { n: v.regras.meta }) : v.xogo === 'sieteymedia' ? t('man_de', { n: v.numMan, t: v.regras.voltas * v.n }) : '';
   pintarAsentosX($('#tapete-c'), v, i => (v.man === i && v.xogo !== 'sieteymedia' ? `<span class="man">${t('man')}</span>` : '') + (v.fora && v.fora[i] ? `<i style="font-style:normal;color:var(--vermello)"> ✕</i>` : '') + extraAsentoC(v, i));
   $('#eu-c-nome').textContent = nomeB(me);
   $('#eu-c-man').innerHTML = (v.man === me && v.xogo !== 'sieteymedia' ? `<span class="man">${t('man')}</span>` : '') + extraAsentoC(v, me);
@@ -4988,12 +5717,16 @@ function pintarC() {
   if (v.xogo === 'burro') pintarBurro(v, centro, mh, ac, meuTurno);
   if (v.xogo === 'trintaeunha') pintarTrinta(v, centro, mh, ac, meuTurno);
   if (v.xogo === 'solitario') pintarSolitario(v, centro, mh, ac);
-  $('#mesa-c').classList.toggle('solitario', v.xogo === 'solitario');
+  if (v.xogo === 'dez') pintarDez(v, centro, mh, ac);
+  if (v.xogo === 'sacar') pintarSacar(v, centro, mh, ac);
+  if (v.xogo === 'pumba') pintarPumba(v, centro, mh, ac, meuTurno);
+  if (v.xogo === 'parellas') pintarParellas(v, centro, mh, ac, meuTurno);
+  $('#mesa-c').classList.toggle('solitario', ['solitario', 'dez', 'sacar', 'parellas'].includes(v.xogo));
   centro.insertAdjacentHTML('beforeend', `<div class="aviso-c">${avisoPrevio}</div>`);
   if (repartoC) mh.querySelectorAll('img').forEach((im, k) => { im.classList.add('nova'); im.style.animationDelay = k * 60 + 'ms'; });
   const cc = $('#conta-c');
   if (v.fase === 'conta' || v.fase === 'fin') {
-    cc.innerHTML = contaCHTML(v) + (v.xogo === 'solitario' ? `<button id="seg-c">${t('sol_nova')}</button>` : v.fase === 'fin' ? `<button id="outra-c">${t('outra')}</button>` : `<button id="seg-c">${t('seguinte_man')}</button>`);
+    cc.innerHTML = contaCHTML(v) + (v.xogo === 'parellas' ? `<button id="outra-c">${t('outra')}</button>` : v.xogo === 'dez' && v.fase !== 'fin' ? `<button id="seg-c">${t('seguinte_rolda')}</button>` : v.xogo === 'solitario' ? `<button id="seg-c">${t('sol_nova')}</button>` : v.fase === 'fin' ? `<button id="outra-c">${t('outra')}</button>` : `<button id="seg-c">${t('seguinte_man')}</button>`);
     cc.classList.remove('oculto');
     const sb = $('#seg-c'); if (sb) sb.onclick = () => mesa.enviar({ tipo: 'seguinteMan' });
     const ob = $('#outra-c'); if (ob) ob.onclick = () => { saír(); $('#entrar').click(); setTimeout(() => $('#empezar').click(), 300); };
@@ -5236,6 +5969,107 @@ function subirSeguinte() {
   mesa.enviar({ tipo: 'accion', accion: sx });
 }
 
+/* ---------- É un 10 pero… ---------- */
+let dezPaso = 'pasar', dezRonda = null;
+function peroSorpresa(n) {
+  const nivel = n >= 10 ? 'p10' : n >= 8 ? 'p_leve' : n >= 5 ? 'p_medio' : n >= 2 ? 'p_grave' : 'p_desastre';
+  const l = t(nivel).split('|'); return l[Math.floor(Math.random() * l.length)];
+}
+function cartaGrande(c) { return `<div class="dez-carta">${c ? `<img src="${skin.carta(c.pau, c.numero)}" alt="">` : `<img src="${skin.reverso()}" alt=""><b>?</b>`}</div>`; }
+function listaPeros(v) { return v.peros.length ? `<ul class="dez-peros">${v.peros.map(p => `<li><b>${nomeB(p.asento)}</b> ${t('e_un_10_pero')} ${p.texto.replace(/</g, '&lt;')}</li>`).join('')}</ul>` : ''; }
+function teclado(onVoto) {
+  const d = document.createElement('div'); d.className = 'dez-teclado';
+  for (let n = 1; n <= 10; n++) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => onVoto(n); d.appendChild(b); }
+  return d;
+}
+function caixaPero(v) {
+  const d = document.createElement('div'); d.className = 'dez-escribir';
+  d.innerHTML = `<span>${t('e_un_10_pero')}</span><input type="text" maxlength="140" placeholder="${t('pero_ph')}"><button class="forte">${t('enviar')}</button><button class="sorpresa" title="${t('sorpresa')}">🎲</button>`;
+  const inp = d.querySelector('input');
+  const mandar = () => { if (inp.value.trim()) { mesa.enviar({ tipo: 'accion', accion: { tipo: 'PERO', texto: inp.value.trim() } }); inp.value = ''; } };
+  d.querySelector('.forte').onclick = mandar; inp.onkeydown = e => { if (e.key === 'Enter') mandar(); };
+  d.querySelector('.sorpresa').onclick = () => { inp.value = peroSorpresa(v.carta ? v.carta.numero : 5); inp.focus(); };
+  return d;
+}
+function pintarDez(v, centro, mh, ac) {
+  const ad = v.adivina, nomeAd = nomeB(ad);
+  if (dezRonda !== v.numMan) { dezRonda = v.numMan; dezPaso = 'pasar'; }
+  const cab = `<div class="info-c">${t('rolda_de', { r: v.ronda, t: v.totalRondas })}</div><h3 class="dez-quen">${t('adivina_x', { n: nomeAd })}</h3>`;
+  if (v.fase !== 'xogo') { centro.innerHTML = cab + cartaGrande(v.carta) + listaPeros(v); return; }
+  if (v.regras.unMobil) {
+    if (dezPaso === 'pasar') {
+      centro.innerHTML = cab + `<p class="dez-txt">${t('dez_pasar', { n: nomeAd })}</p>` + cartaGrande(null);
+      ac.appendChild(boton(t('ensinar_carta'), 'forte', () => { dezPaso = 'carta'; pintarC(); }));
+    } else if (dezPaso === 'carta') {
+      centro.innerHTML = cab + cartaGrande(v.carta) + `<p class="dez-txt">${t('dez_dicide', { n: nomeAd, c: v.carta.numero })}</p>`;
+      const sp = document.createElement('p'); sp.className = 'dez-sorpresa'; centro.appendChild(sp);
+      const bs = boton('🎲 ' + t('sorpresa'), '', () => { sp.textContent = t('e_un_10_pero') + ' ' + peroSorpresa(v.carta.numero); }); ac.appendChild(bs);
+      ac.appendChild(boton(t('xa_adivina', { n: nomeAd }), 'forte', () => { dezPaso = 'votar'; pintarC(); }));
+    } else {
+      centro.innerHTML = cab + `<p class="dez-txt">${t('dez_vota', { n: nomeAd })}</p>`;
+      centro.appendChild(teclado(n => mesa.enviar({ tipo: 'accion', accion: { tipo: 'VOTAR', numero: n } })));
+    }
+    return;
+  }
+  // online: cada quen no seu móbil
+  if (v.asento === ad) {
+    centro.innerHTML = cab + cartaGrande(null) + `<p class="dez-txt">${t('dez_ti_adivinas')}</p>` + listaPeros(v);
+    centro.appendChild(teclado(n => mesa.enviar({ tipo: 'accion', accion: { tipo: 'VOTAR', numero: n } })));
+  } else {
+    centro.innerHTML = cab + cartaGrande(v.carta) + `<p class="dez-txt">${t('dez_escribe', { n: nomeAd, c: v.carta.numero })}</p>`;
+    centro.appendChild(caixaPero(v));
+    centro.insertAdjacentHTML('beforeend', listaPeros(v));
+  }
+}
+
+/* ---------- Saca unha carta ---------- */
+let sacarVista = null;
+function pintarSacar(v, centro, mh, ac) {
+  const c = v.ultima, nova = sacarVista !== v.saidas.length; sacarVista = v.saidas.length;
+  centro.innerHTML = `<div class="sacar-mesa" data-drop="x"><div class="sacar-monton"${!v.regras.repetir && v.quedan <= 1 ? ' style="visibility:hidden"' : ''}><img src="${skin.reverso()}" alt=""></div>
+    <button class="sacar-carta${c ? ' volta' : ''}${c && nova ? ' nova' : ''}" aria-label="${t('sacar_btn')}"><span class="dorso"><img src="${skin.reverso()}" alt=""></span><span class="cara">${c ? `<img src="${skin.carta(c.pau, c.numero)}" alt="${nomeCarta(c)}">` : ''}</span></button></div>
+    <p class="sacar-nome" aria-live="polite">${c ? nomeCarta(c) : t('toca_baralla')}</p>
+    <div class="sacar-hist">${v.saidas.slice().reverse().map(x => imgC(x)).join('')}</div>`;
+  const sacar = () => { if (!v.regras.repetir && !v.quedan) { avisoC(t('non_quedan')); return; } mesa.enviar({ tipo: 'accion', accion: { tipo: 'SACAR' } }); son('carta'); };
+  centro.querySelector('.sacar-carta').onclick = sacar;
+  const bs = boton(t('sacar_btn'), 'forte', sacar); bs.disabled = !v.regras.repetir && !v.quedan; ac.appendChild(bs);
+  ac.appendChild(boton(t('barallar_btn'), '', () => { mesa.enviar({ tipo: 'accion', accion: { tipo: 'BARALLAR' } }); son('barallar'); }));
+}
+
+/* ---------- Pumba ---------- */
+function pintarPumba(v, centro, mh, ac, meu) {
+  const me = v.asento, xa = v.accions.find(a => a.tipo === 'XOGAR'), leg = xa ? xa.cartas : [];
+  centro.innerHTML = `<div class="pumba-mesa" data-drop="mesa"><div class="pumba-mazo">${imgC(null)}<small>${v.mazo}</small></div><div class="pumba-topo">${imgC(v.topo)}</div>
+    <div class="pumba-info"><img src="${urlCarta(skin.id, 'icono_' + v.pau)}" alt="${nomePau(v.pau)}"><span>${nomePau(v.pau)}</span><b>${v.sentido > 0 ? '↻' : '↺'}</b>${v.castigo ? `<em>+${v.castigo}</em>` : ''}</div></div>`;
+  const xogar = i => {
+    const c = v.cartas[me][i];
+    if (c.numero === 10) { selC = { man: i, comodin: true }; pintarC(); return; }
+    enviarC({ tipo: 'XOGAR', carta: i });
+  };
+  manBotons(mh, v.cartas[me], { activo: meu, permitidas: leg, onclick: xogar, onDrop: (i, d) => { if (d === 'mesa') xogar(i); } });
+  if (!meu) return;
+  if (selC && selC.comodin) {
+    for (const p of ['oros', 'copas', 'espadas', 'bastos']) { const b = boton('', 'forte', () => enviarC({ tipo: 'XOGAR', carta: selC.man, pau: p })); b.innerHTML = `<img src="${urlCarta(skin.id, 'icono_' + p)}" alt="" style="width:20px;height:20px"> ${nomePau(p)}`; ac.appendChild(b); }
+    return;
+  }
+  const r = v.accions.find(a => a.tipo === 'ROUBAR'); if (r) ac.appendChild(boton(r.n > 1 ? t('roubar_n', { n: r.n }) : t('roubar'), leg.length ? '' : 'forte', () => enviarC({ tipo: 'ROUBAR' })));
+  if (v.accions.some(a => a.tipo === 'PASAR')) ac.appendChild(boton(t('paso'), 'forte', () => enviarC({ tipo: 'PASAR' })));
+}
+/* ---------- Parellas ---------- */
+function pintarParellas(v, centro, mh, ac, meu) {
+  const n = v.taboleiro.length, cols = n > 20 ? 8 : 5;
+  const g = document.createElement('div'); g.className = 'parellas'; g.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  v.taboleiro.forEach((x, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'par-carta' + (x.dono !== null ? ' levada' : '') + (v.abertas.includes(i) ? ' aberta' : '');
+    b.innerHTML = x.dono !== null ? '' : imgC(x.c);
+    b.disabled = !meu || x.dono !== null || (v.abertas.length === 1 && v.abertas[0] === i);
+    b.onclick = () => mesa.enviar({ tipo: 'accion', accion: { tipo: 'VOLTEAR', posicion: i } });
+    g.appendChild(b);
+  });
+  centro.appendChild(g);
+  centro.insertAdjacentHTML('beforeend', `<div class="info-c">${meu ? t('voltea_dúas') : t('fala', { n: nomeB(v.turno) })} · ${t('xogadas_n', { n: v.xogadas })}</div>`);
+}
+
 function contaCHTML(v) {
   const r = v.resultadoMan || {};
   if (v.xogo === 'escoba') {
@@ -5247,6 +6081,9 @@ function contaCHTML(v) {
     const tit = v.fase === 'fin' ? (r.chinchon ? t('chinchon_excl', { n: nomeB(v.gañador) }) : t('gaña_x', { n: nomeB(v.gañador) })) : t('pecha_x', { n: nomeB(r.pechou) });
     return `<h3>${tit}</h3><table>${[...Array(v.n).keys()].filter(a => r.analise[a]).map(a => `<tr><td>${nomeB(a)}${r.fora.includes(a) ? ' ✕' : ''}</td><td>${r.soma[a] > 0 ? '+' : ''}${r.soma[a]}</td><td>${r.marcador[a]}</td></tr>`).join('')}</table>`;
   }
+  if (v.xogo === 'pumba') return `<h3>${v.fase === 'fin' ? t('gaña_x', { n: nomeB(v.gañador) }) : t('queda_sen_cartas', { n: nomeB(r.gañador) })}</h3><table>${r.restantes.map((k, a) => `<tr><td>${nomeB(a)}</td><td>${t('cartas_n', { n: k })}</td><td>${r.marcador[a]}</td></tr>`).join('')}</table>`;
+  if (v.xogo === 'parellas') return `<h3>${r.empate ? t('empate') : t('gaña_x', { n: nomeB(v.gañador) })}</h3><table>${r.marcador.map((m, a) => `<tr><td>${nomeB(a)}</td><td>${t('parellas_n', { n: m })}</td></tr>`).join('')}</table><p style="margin:0 0 6px">${t('xogadas_n', { n: r.xogadas })}</p>`;
+  if (v.xogo === 'dez') { const r2 = v.resultadoMan; return `<h3>${v.fase === 'fin' ? t('gaña_x', { n: nomeB(v.gañador) }) : r2.dif === 0 ? t('dez_exacto', { n: nomeB(r2.adivina) }) : t('dez_voto', { n: nomeB(r2.adivina), v: r2.voto, c: r2.carta.numero })}</h3><div class="cartas-ex">${imgC(r2.carta)}</div><p style="margin:0 0 6px">${t('dez_puntos', { p: r2.pts })}${r2.axudantes.length ? ' · ' + t('dez_axuda', { n: r2.axudantes.map(nomeB).join(', ') }) : ''}</p><table>${r2.marcador.map((m, a) => `<tr><td>${nomeB(a)}</td><td>${m}</td></tr>`).join('')}</table>`; }
   if (v.xogo === 'solitario') { setTimeout(() => { const b = $('#compartir-reto'); if (b) b.onclick = () => copiarCompartir(t('reto_texto', { d: v.regras.reto, m: r.movementos, r: r.gaña ? '✅' : r.naFund + '/40' })); }, 0); return `<h3>${r.gaña ? t('sol_gañaches') : t('sol_rendido', { n: r.naFund })}</h3><p style="margin:0 0 6px">${t('sol_conta', { m: r.movementos, v: r.voltas })}</p>` + (v.regras.reto ? `<p style="margin:0 0 8px"><button class="secundario" id="compartir-reto">${t('compartir')}</button></p>` : ''); }
   if (v.xogo === 'sieteymedia') {
     const fmt = x => x < 0 ? t('pasado') : String(x / 2).replace('.', ',');
@@ -5297,6 +6134,14 @@ function eventoC(e) {
   if (e.t === 'colleu' && e.parella) avisoC(t('parella_fora', { n: nomeB(e.asento) }));
   if (e.t === 'petou') { avisoC(t('petou_x', { n: nomeB(e.asento) })); son('envite'); }
   if (e.t === 'moveu' && e.ate === 'fund') son('xogada');
+  if (e.t === 'pumba') { avisoC(t('pumba_ev', { n: nomeB(e.asento) })); son('envite'); }
+  if (e.t === 'xogou' && v.xogo === 'pumba' && e.asento !== v.asento) { historial(nomeB(e.asento) + ': ' + nomeCarta(e.carta)); son('carta'); }
+  if (e.t === 'roubou' && v.xogo === 'pumba' && e.n > 1) avisoC(t('rouba_ev', { n: nomeB(e.asento), k: e.n }));
+  if (e.t === 'salta') avisoC(t('salta_ev', { n: nomeB(e.asento) }));
+  if (e.t === 'sentido') avisoC(t('sentido_ev'));
+  if (e.t === 'parella') { avisoC(t('parella_ev', { n: nomeB(e.asento) })); son('pedras'); }
+  if (e.t === 'voltou') son('carta');
+  if (e.t === 'pero') { historial(nomeB(e.asento) + ': ' + t('e_un_10_pero') + ' ' + e.texto); son('tic'); }
   if (e.t === 'fin') son('fin');
 }
 
@@ -5361,7 +6206,7 @@ function abrirStats() {
 }
 
 // guía da primeira partida de cada xogo
-const GUIA_TIPO = { mus: 'mus', tute: 'bazas', subastado: 'bazas', tutecabron: 'bazas', brisca: 'bazas', pocha: 'bazas', julepe: 'bazas', escoba: 'escoba', chinchon: 'chinchon', trintaeunha: 'chinchon', cinquillo: 'cinquillo', sieteymedia: 'sieteymedia', cuadrado: 'cuadrado', mentiroso: 'mentiroso', burro: 'burro', solitario: 'solitario' };
+const GUIA_TIPO = { mus: 'mus', tute: 'bazas', subastado: 'bazas', tutecabron: 'bazas', brisca: 'bazas', pocha: 'bazas', julepe: 'bazas', escoba: 'escoba', chinchon: 'chinchon', trintaeunha: 'chinchon', cinquillo: 'cinquillo', sieteymedia: 'sieteymedia', cuadrado: 'cuadrado', mentiroso: 'mentiroso', burro: 'burro', solitario: 'solitario', dez: 'dez', sacar: 'sacar', guinote: 'bazas', copas: 'bazas', pumba: 'pumba', parellas: 'parellas' };
 function guiaVista(x) { try { return localStorage.getItem('baralla-guia-' + x) === '1'; } catch (e) { return true; } }
 function guia(x, paso) {
   const clave = 'baralla-guia-' + x;
